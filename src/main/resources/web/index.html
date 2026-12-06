@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setpiece · VALORANT scouting from your local GRID data</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark">SETPIECE</span>
+    <span class="tag">Scout an opponent's utility setups and Operator habits from real pro matches</span>
+  </div>
+  <div class="pick">
+    <label for="team">Opponent</label>
+    <input id="team" list="teams" placeholder="Type a team name…" autocomplete="off" spellcheck="false">
+    <datalist id="teams"></datalist>
+    <span id="status" class="status"></span>
+  </div>
+</header>
+
+<main>
+  <aside class="left">
+    <section>
+      <h2>Map</h2>
+      <div id="maps" class="chips"></div>
+    </section>
+    <section>
+      <h2>Side</h2>
+      <div id="sides" class="seg">
+        <button data-side="attack" class="on">Attack</button>
+        <button data-side="defense">Defense</button>
+      </div>
+    </section>
+    <section>
+      <h2>When</h2>
+      <div id="phases" class="seg col">
+        <button data-phase="Buy">Set-up (buy phase)</button>
+        <button data-phase="Opening">First 20 s</button>
+        <button data-phase="Mid">20–60 s</button>
+        <button data-phase="Late">After 60 s</button>
+        <button data-phase="PostPlant">After the plant</button>
+        <button data-phase="All" class="on">Whole round</button>
+      </div>
+    </section>
+    <section>
+      <h2>Show</h2>
+      <label class="tick"><input type="checkbox" data-layer="utility" checked> Utility setups</label>
+      <label class="tick"><input type="checkbox" data-layer="operator" checked> Operator</label>
+      <label class="tick"><input type="checkbox" data-layer="plants" checked> Plants and post-plant</label>
+    </section>
+    <section class="grow">
+      <h2>Matches on this map <span id="nmatches" class="dim"></span></h2>
+      <ol id="matches" class="matches"></ol>
+    </section>
+  </aside>
+
+  <section class="centre">
+    <div class="maphead">
+      <h1 id="title">Pick an opponent</h1>
+      <div id="record" class="record"></div>
+    </div>
+    <div class="mapwrap">
+      <canvas id="map" width="1000" height="1000"></canvas>
+      <div id="tip" class="tip" hidden></div>
+      <div id="empty" class="empty">
+        <p><b>Setpiece</b> reads the GRID match data from your local clone and turns an opponent's past maps into a
+          scouting sheet: where their utility goes, who holds the Operator and where, and where they plant.</p>
+        <p>Type a team above to start. Loading a team for the first time takes a few seconds.</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="dot util"></i>Utility, coloured by player: where it was cast from, arrow = aim</span>
+      <span><i class="dot op"></i>Operator kill (line to the victim)</span>
+      <span><i class="x"></i>Died holding the Operator</span>
+      <span><i class="dot site"></i>Plant site</span>
+      <span><i class="dot post"></i>Post-plant position</span>
+    </div>
+  </section>
+
+  <aside class="right">
+    <section>
+      <div class="rowhead">
+        <h2>Scouting report</h2>
+        <button id="copy" class="small" disabled>Copy as text</button>
+      </div>
+      <ul id="report" class="report"></ul>
+    </section>
+    <section>
+      <h2>Repeated utility <span class="dim">(2+ rounds)</span></h2>
+      <table id="setups" class="table"><thead><tr><th>#</th><th>Player</th><th>Ability</th><th>Rounds</th><th>When</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section>
+      <h2>Operator</h2>
+      <table id="ops" class="table"><thead><tr><th>Player</th><th>Has it</th><th>Kills</th><th>Opening</th><th>Lost it</th></tr></thead><tbody></tbody></table>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  Match data: GRID esports data from the Cloud9 x JetBrains "Sky's The Limit" hackathon starter, read from your local
+  clone and never uploaded. The map outlines are drawn from where players stood. VALORANT is a trademark of Riot Games,
+  Inc. This project is not endorsed by Riot Games.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

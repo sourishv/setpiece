@@ -1,0 +1,18 @@
+build/
+.gradle/
+.kotlin/
+*.iml
+.idea/workspace.xml
+.idea/artifacts/
+local.properties
+
+# Sky's The Limit 2026 hackathon data: licensed, must not be committed
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+# Decompressed copies or extracts built from the data
+*.parquet
+*.sqlite
+*.duckdb
+# Setpiece's own index of the data (derived from it, so it stays on this machine)
+cache/
