@@ -31,7 +31,7 @@ cd setpiece
 ./gradlew run          # Windows: gradlew.bat run
 ```
 
-Setpiece opens http://127.0.0.1:7979 in your browser. Type a team name (for example `Cloud9`) and pick a map.
+Setpiece opens http://127.0.0.1:7979 in your browser, on Cloud9's most-played map. Type any other team name at the top to switch.
 The first time a team loads, Setpiece reads its matches from the `.zst` files, which takes a few seconds. After that,
 it reads them from a local cache.
 
@@ -43,6 +43,18 @@ Two text commands are also available:
 ./gradlew run --args="index 79"                          # extract a team's matches (79 = Cloud9) and print totals
 ./gradlew run --args="report 79 lotus attack Buy"         # print a scouting report: team, map, side, phase
 ```
+
+## Test it
+
+`node tools/e2e.mjs` (after `./gradlew installDist`, with Node 22 and Chrome installed) starts its own server on port
+7980, drives the page in headless Chrome and checks it against the real data:
+- the page opens on Cloud9 with nothing typed;
+- each repaint fits in one frame;
+- the side, phase and map buttons work;
+- moving the mouse onto a marker shows its tooltip;
+- a team that hasn't been read yet shows a progress bar and then its view.
+
+Screenshots go to `build/shots/`.
 
 ## How it works
 

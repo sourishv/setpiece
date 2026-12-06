@@ -48,7 +48,9 @@ h2 { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: 
 .record { color: var(--dim); }
 .record b { color: var(--text); }
 .mapwrap { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-canvas { width: 100%; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
+/* Two stacked canvases: the outline (drawn once per map and size) under the markers (redrawn on hover). */
+.stack { position: relative; flex: none; width: 600px; height: 600px; }
+.stack canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .empty { position: absolute; max-width: 520px; color: var(--dim); text-align: center; font-size: 15px; }
 .empty b { color: var(--text); }
 .tip { position: absolute; pointer-events: none; background: rgba(12, 17, 28, 0.96); border: 1px solid var(--line);
@@ -78,3 +80,14 @@ canvas { width: 100%; height: 100%; max-width: 100%; max-height: 100%; aspect-ra
 .table tbody tr { cursor: pointer; }
 .num { display: inline-block; min-width: 20px; height: 20px; border-radius: 10px; text-align: center; font-size: 11px; line-height: 20px; font-weight: 700; color: #071018; }
 footer { height: 44px; padding: 0 24px; display: flex; align-items: center; color: var(--dim); font-size: 12px; border-top: 1px solid var(--line); }
+
+/* Loading a team, and waiting for a new view. */
+.stack { transition: opacity 0.12s; }
+.stack.busy { opacity: 0.55; }
+.empty { background: rgba(11, 15, 23, 0.85); padding: 18px 22px; border-radius: 10px; }
+.empty .note { font-size: 13px; }
+/* While a new team is read, the previous team's panels are faded so they are not mistaken for the new one. */
+main.reading aside { opacity: 0.3; pointer-events: none; transition: opacity 0.15s; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 10px 0 12px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+#quickteams { justify-content: center; }

@@ -5,7 +5,7 @@ const PLAYER_COLOURS = ["#5ec8f2", "#ff9a5e", "#b6e35e", "#e07bff", "#ffd75e", "
 const S = {
   teams: [], team: null, map: null, side: "attack", phase: "All",
   layers: { utility: true, operator: true, plants: true },
-  scout: null, hl: null, colours: {}, loading: false,
+  scout: null, hl: null, colours: {}, loading: false, ticket: 0, pick: 0,
 };
 const $ = id => document.getElementById(id);
 const canvas = $("map"), ctx = canvas.getContext("2d");
@@ -40,10 +40,24 @@ async function init() {
   if (h.get("side")) S.side = h.get("side");
   if (h.get("phase")) S.phase = h.get("phase");
   S.map = h.get("map");
-  const t = h.get("team") && S.teams.find(x => x.id === h.get("team"));
-  if (t) { $("team").value = t.name; await pickTeam(t.name, S.map); }
+  $("team").addEventListener("focus", () => $("team").select());
+  // Quick picks: the teams with the most matches in the data, Cloud9 first.
+  const top = [...S.teams].sort((a, b) => (b.id === DEFAULT_TEAM) - (a.id === DEFAULT_TEAM) || b.series - a.series).slice(0, 12);
+  $("quickteams").innerHTML = "";
+  for (const t of top) {
+    const b = document.createElement("button");
+    b.innerHTML = `${esc(t.name)}<small>${t.series}</small>`;
+    b.onclick = () => { $("team").value = t.name; pickTeam(t.name); };
+    $("quickteams").appendChild(b);
+  }
   syncButtons();
+  // Open the team in the address, or Cloud9 (the server has already started reading it).
+  const t = S.teams.find(x => x.id === (h.get("team") || DEFAULT_TEAM));
+  if (t) { $("team").value = t.name; await pickTeam(t.name, S.map); }
+  else $("quick").hidden = false;
 }
+
+const DEFAULT_TEAM = "79";
 
 function shortEvents(ev) {
   const names = ev.split("; ").map(e => e.replace(/ - .*/, ""));
@@ -51,20 +65,35 @@ function shortEvents(ev) {
 }
 
 async function pickTeam(name, map = null) {
-  const t = S.teams.find(x => x.name.toLowerCase() === name.trim().toLowerCase());
+  const t = S.teams.find(x => x.name.trim().toLowerCase() === name.trim().toLowerCase());
   if (!t) { $("status").textContent = name ? "No team with that name" : ""; return; }
-  S.team = t; S.map = map; S.loading = true; S.scout = null; S.hl = null;
-  $("empty").hidden = true;
-  draw();
+  S.team = t; S.map = map; S.loading = true; S.hl = null;
+  const pick = ++S.pick;   // team picks have their own counter; S.ticket orders scouting requests
+  $("quick").hidden = true;
+  let shown = false;
   while (true) {
     const p = await api("/api/load?team=" + encodeURIComponent(t.id));
+    if (pick !== S.pick) return;   // another team was picked meanwhile
     if (p.error) { $("status").textContent = "Error: " + p.error; S.loading = false; return; }
-    $("status").textContent = p.ready ? `${p.total} series loaded` : `Reading ${p.done} / ${p.total} series…`;
+    $("status").textContent = p.ready ? `${p.total} series` : `Reading ${p.done} / ${p.total} series…`;
     if (p.ready) break;
-    await new Promise(r => setTimeout(r, 250));
+    if (!shown) {   // only show the progress panel when the team actually needs reading
+      shown = true;
+      S.scout = null; draw();
+      $("title").textContent = t.name;
+      $("record").textContent = "";
+      $("empty").hidden = false; $("progress").hidden = false;
+      document.querySelector("main").classList.add("reading");
+    }
+    $("ptext").innerHTML = `Reading <b>${esc(t.name)}</b>'s matches from your data clone · ${p.done} of ${p.total} series`;
+    $("pbar").style.width = pct(p.done, p.total) + "%";
+    await new Promise(r => setTimeout(r, 200));
   }
   S.loading = false;
   await refresh();
+  if (pick !== S.pick) return;   // a newer pick owns the screen now
+  $("empty").hidden = true; $("progress").hidden = true;
+  document.querySelector("main").classList.remove("reading");
 }
 
 async function refresh() {
@@ -72,7 +101,13 @@ async function refresh() {
   if (!S.team || S.loading) return;
   const q = new URLSearchParams({ team: S.team.id, side: S.side, phase: S.phase });
   if (S.map) q.set("map", S.map);
-  S.scout = await api("/api/scout?" + q);
+  const ticket = ++S.ticket;
+  $("stack").classList.add("busy");
+  let scout;
+  try { scout = await api("/api/scout?" + q); }
+  finally { if (ticket === S.ticket) $("stack").classList.remove("busy"); }
+  if (ticket !== S.ticket) return;   // a newer click is already on its way
+  S.scout = scout;
   S.map = S.scout.map;
   S.hl = null;
   history.replaceState(null, "", "#" + new URLSearchParams({ team: S.team.id, map: S.map, side: S.side, phase: S.phase }));
@@ -149,45 +184,56 @@ function render() {
 
 // ------------------------------------------------------------------ map
 let view = null;   // world -> canvas transform
+let painting = false;
+const bg = { canvas: $("bgmap"), key: "" };   // the blurred outline, on the canvas underneath: drawn once per map and size
+
+/** Asks for a repaint on the next animation frame; any number of calls in one frame paint once. */
+function draw() {
+  if (painting) return;
+  painting = true;
+  requestAnimationFrame(() => { painting = false; paint(); });
+}
 
 function frame() {
   const dpr = window.devicePixelRatio || 1;
-  const r = canvas.getBoundingClientRect();
-  const size = Math.max(200, Math.min(r.width, r.height));
-  canvas.width = Math.round(size * dpr);
-  canvas.height = Math.round(size * dpr);
+  // A square as large as the space allows; both canvases fill it, so mouse positions and drawing agree.
+  const r = $("mapwrap").getBoundingClientRect();
+  const size = Math.floor(Math.max(200, Math.min(r.width, r.height)));
+  const stack = $("stack");
+  if (stack.style.width !== size + "px") { stack.style.width = size + "px"; stack.style.height = size + "px"; }
+  const px = Math.round(size * dpr);
+  if (canvas.width !== px || canvas.height !== px) { canvas.width = px; canvas.height = px; }   // resizing clears and reallocates
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const s = S.scout;
   const [minX, minY] = s.bounds;
   const cell = s.cell;
-  // Frame the part of the map players actually used.
-  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  s.outline.forEach((row, j) => {
-    for (let i = 0; i < row.length; i++) if (row[i] === "#") {
-      x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, j); y1 = Math.max(y1, j);
-    }
-  });
-  if (x0 > x1) { x0 = 0; y0 = 0; x1 = 10; y1 = 10; }
+  // Frame the part of the map players actually used (the occupied cells, found once per scouting view).
+  if (!s.used) {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    s.outline.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) if (row[i] === "#") {
+        x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, j); y1 = Math.max(y1, j);
+      }
+    });
+    if (x0 > x1) { x0 = 0; y0 = 0; x1 = 10; y1 = 10; }
+    s.used = [x0, y0, x1, y1];
+  }
+  const [x0, y0, x1, y1] = s.used;
   const wx0 = minX + x0 * cell, wx1 = minX + (x1 + 1) * cell, wy0 = minY + y0 * cell, wy1 = minY + (y1 + 1) * cell;
   const pad = 24;
   const k = Math.min((size - 2 * pad) / (wx1 - wx0), (size - 2 * pad) / (wy1 - wy0));
   const ox = (size - (wx1 - wx0) * k) / 2, oy = (size - (wy1 - wy0) * k) / 2;
   view = {
-    size, k,
+    size, k, dpr,
     x: wx => ox + (wx - wx0) * k,
     y: wy => size - (oy + (wy - wy0) * k),   // y up
   };
 }
 
-function draw() {
-  const r = canvas.getBoundingClientRect();
+function paint() {
   if (!S.scout) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (S.loading) {
-      ctx.fillStyle = "#8b97ad"; ctx.font = "16px Segoe UI"; ctx.textAlign = "center";
-      ctx.fillText("Reading matches…", canvas.width / 2, canvas.height / 2);
-    }
+    for (const c of [canvas, bg.canvas]) { const g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); }
+    bg.key = "";
     return;
   }
   frame();
@@ -195,7 +241,6 @@ function draw() {
   ctx.clearRect(0, 0, v.size, v.size);
   drawOutline(s, v);
   const hl = S.hl;
-  const dimmed = what => hl && !what ? 0.18 : 1;
 
   if (S.layers.plants) {
     for (const site of s.sites) {
@@ -209,7 +254,7 @@ function draw() {
     }
     ctx.globalAlpha = hl ? 0.2 : 0.7;
     ctx.fillStyle = "#4fe0b0";
-    for (const [x, y] of s.postPlant) { ctx.beginPath(); ctx.arc(v.x(x), v.y(y), 2.6, 0, 7); ctx.fill(); }
+    dots(s.postPlant, 2.6);
     ctx.globalAlpha = 1;
   }
 
@@ -217,11 +262,12 @@ function draw() {
     for (const o of s.operator) {
       const on = hl?.kind === "op" ? hl.player === o.player : hl?.kind === "spot" ? true : !hl;
       ctx.globalAlpha = on ? 1 : 0.15;
-      for (const [kx, ky, vx, vy] of o.lines) {
-        ctx.strokeStyle = "rgba(255,194,75,0.45)"; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(v.x(kx), v.y(ky)); ctx.lineTo(v.x(vx), v.y(vy)); ctx.stroke();
-        ctx.fillStyle = "#ffc24b"; ctx.beginPath(); ctx.arc(v.x(kx), v.y(ky), 3.2, 0, 7); ctx.fill();
-      }
+      ctx.strokeStyle = "rgba(255,194,75,0.45)"; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (const [kx, ky, vx, vy] of o.lines) { ctx.moveTo(v.x(kx), v.y(ky)); ctx.lineTo(v.x(vx), v.y(vy)); }
+      ctx.stroke();
+      ctx.fillStyle = "#ffc24b";
+      dots(o.lines, 3.2);
       for (const [x, y] of o.deaths) cross(v.x(x), v.y(y), 5, "#ff5a6a");
     }
     for (const sp of s.opSpots) {
@@ -243,7 +289,7 @@ function draw() {
       const c = S.colours[u.player];
       ctx.globalAlpha = on ? 0.35 : 0.06;
       ctx.fillStyle = c;
-      for (const [x, y] of u.castsXY) { ctx.beginPath(); ctx.arc(v.x(x), v.y(y), 2, 0, 7); ctx.fill(); }
+      dots(u.castsXY, 2);
       ctx.globalAlpha = on ? 1 : 0.15;
       const x = v.x(u.x), y = v.y(u.y);
       if (u.ax != null) {
@@ -258,22 +304,39 @@ function draw() {
   }
 }
 
+/** Draws the map outline (blur included) on the canvas underneath, only when the map or the size changes. */
 function drawOutline(s, v) {
-  const cell = s.cell, [minX, minY] = s.bounds;
-  const w = cell * v.k;
-  ctx.save();
-  ctx.filter = `blur(${Math.max(2, w * 0.9)}px)`;
-  ctx.fillStyle = "#1c2840";
-  s.outline.forEach((row, j) => {
-    for (let i = 0; i < row.length; i++) if (row[i] === "#") {
-      ctx.fillRect(v.x(minX + i * cell) - w * 0.6, v.y(minY + (j + 1) * cell) - w * 0.6, w * 2.2, w * 2.2);
-    }
-  });
-  ctx.restore();
-  ctx.fillStyle = "rgba(60,80,120,0.35)";
-  s.outline.forEach((row, j) => {
-    for (let i = 0; i < row.length; i++) if (row[i] === "#") ctx.fillRect(v.x(minX + i * cell), v.y(minY + (j + 1) * cell), w, w);
-  });
+  s.outlineText ??= s.map + "|" + s.outline.join("\n");
+  const key = `${v.size}|${v.dpr}|${s.outlineText}`;
+  if (bg.key !== key) {
+    bg.key = key;
+    bg.canvas.width = canvas.width; bg.canvas.height = canvas.height;
+    const b = bg.canvas.getContext("2d");
+    b.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
+    const cell = s.cell, [minX, minY] = s.bounds;
+    const w = cell * v.k;
+    b.save();
+    b.filter = `blur(${Math.max(2, w * 0.9)}px)`;
+    b.fillStyle = "#1c2840";
+    s.outline.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) if (row[i] === "#") {
+        b.fillRect(v.x(minX + i * cell) - w * 0.6, v.y(minY + (j + 1) * cell) - w * 0.6, w * 2.2, w * 2.2);
+      }
+    });
+    b.restore();
+    b.fillStyle = "rgba(60,80,120,0.35)";
+    s.outline.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) if (row[i] === "#") b.fillRect(v.x(minX + i * cell), v.y(minY + (j + 1) * cell), w, w);
+    });
+  }
+}
+
+/** Fills a circle at each [x, y, ...] world point, as one path (one fill call instead of one per point). */
+function dots(points, r) {
+  const v = view;
+  ctx.beginPath();
+  for (const p of points) { const x = v.x(p[0]), y = v.y(p[1]); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 2 * Math.PI); }
+  ctx.fill();
 }
 
 function label(x, y, text, colour) {
@@ -324,10 +387,13 @@ function hover(e) {
   }
   tip.innerHTML = html;
   tip.hidden = false;
-  const wrap = canvas.parentElement.getBoundingClientRect();
+  const wrap = $("mapwrap").getBoundingClientRect();
   tip.style.left = (e.clientX - wrap.left + 14) + "px";
   tip.style.top = (e.clientY - wrap.top + 14) + "px";
-  if (best.kind !== "site") { S.hl = { kind: best.kind, id: best.id, hover: true }; draw(); }
+  if (best.kind !== "site" && !(S.hl?.kind === best.kind && S.hl.id === best.id)) {
+    S.hl = { kind: best.kind, id: best.id, hover: true };
+    draw();
+  }
 }
 
 // ------------------------------------------------------------------ export
@@ -358,8 +424,16 @@ window.setpiece = {
     team: S.team?.id ?? null, map: S.map, side: S.side, phase: S.phase, loading: S.loading,
     rounds: S.scout?.rounds ?? 0, setups: S.scout?.setups.length ?? 0, report: S.scout?.report.length ?? 0,
     maps: S.scout?.maps.length ?? 0, title: $("title").textContent,
+    progressShown: !$("progress").hidden, busy: $("stack").classList.contains("busy"),
+    tip: $("tip").hidden ? "" : $("tip").textContent, highlight: S.hl?.id ?? null,
   }),
   reportText: () => S.scout ? reportText() : "",
-};
+  /** Where setup marker n is on the page, in CSS pixels (for moving the real mouse onto it). */
+  marker: n => {
+    const u = S.scout.setups.find(u => u.id === n), r = canvas.getBoundingClientRect();
+    return { x: r.left + view.x(u.x), y: r.top + view.y(u.y) };
+  },
+  /** Average milliseconds per repaint of the current view, over n repaints. */
+  paintMs: (n = 50) => { const t0 = performance.now(); for (let i = 0; i < n; i++) { paint(); ctx.getImageData(0, 0, 1, 1); } return (performance.now() - t0) / n; },};
 
 init().catch(e => { $("status").textContent = "Error: " + e.message; });

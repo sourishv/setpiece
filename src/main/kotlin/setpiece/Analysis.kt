@@ -81,7 +81,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
         val games = all.flatMap { s -> s.games.map { s.id to it } }
             .filter { (_, g) -> g.map == map && g.teams.any { it.id == team } }
             .sortedBy { it.second.startedAt }
-        val teamName = games.lastOrNull()?.second?.teams?.firstOrNull { it.id == team }?.name
+        val teamName = games.lastOrNull()?.second?.teams?.firstOrNull { it.id == team }?.name?.trim()
             ?: data.teams.firstOrNull { it.id == team }?.name ?: team
         val players = HashMap<String, PlayerRec>()
         games.forEach { (_, g) -> g.players.forEach { players[it.id] = it } }
@@ -199,7 +199,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
             val mineWon = g.rounds.count { it.winner == team }
             val theirs = g.rounds.count { it.winner != null && it.winner != team }
             GameInfo(
-                sid, data.events[sid]?.first ?: "", g.startedAt.take(10), opp?.name ?: "?", "$mineWon–$theirs",
+                sid, data.events[sid]?.first ?: "", g.startedAt.take(10), opp?.name?.trim() ?: "?", "$mineWon–$theirs",
                 g.winner == team || (g.winner == null && mineWon > theirs),
             )
         }
@@ -212,7 +212,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
         )
     }
 
-    private val outlines = HashMap<String, Pair<List<String>, Double>>()
+    private val outlines = java.util.concurrent.ConcurrentHashMap<String, Pair<List<String>, Double>>()
 
     /** Occupancy grid rows ('#' = someone stood or cast here), cached per map. */
     private fun outline(map: String, b: List<Double>): Pair<List<String>, Double> = synchronized(outlines) {

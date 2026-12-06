@@ -22,11 +22,21 @@ data class Progress(val team: String, val done: Int, val total: Int, val ready: 
  * A local web app on 127.0.0.1: the browser shows the scouting view, and every number comes from the GRID data clone
  * on this machine. Nothing is sent anywhere else.
  */
+/** The team the page opens on when its address names none: Cloud9, the hackathon's host team. */
+const val DEFAULT_TEAM = "79"
+
 class Server(private val data: Data, private val port: Int) {
     private val json = Json { encodeDefaults = true }
     private val loaded = ConcurrentHashMap<String, SeriesRec>()
     private val progress = ConcurrentHashMap<String, Progress>()
     private val loader = Executors.newSingleThreadExecutor()
+
+    /** Finished scouting views, so switching back and forth between filters is instant. Cleared when a team loads. */
+    private val views = ConcurrentHashMap<String, String>()
+    private val prefetched = ConcurrentHashMap.newKeySet<String>()
+    private val prefetcher = Executors.newSingleThreadExecutor { r ->
+        Thread(r, "prefetch").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }
+    }
 
     @Volatile
     private var analysis: Analysis = Analysis(data, emptyList())
@@ -36,6 +46,8 @@ class Server(private val data: Data, private val port: Int) {
         server.executor = Executors.newFixedThreadPool(4)
         server.createContext("/") { ex -> handle(ex) }
         server.start()
+        // Cloud9 is the opponent the page opens on: start reading it now, before the browser asks.
+        if (data.seriesOf(DEFAULT_TEAM).isNotEmpty()) load(DEFAULT_TEAM)
         val url = "http://127.0.0.1:$port/"
         println("Setpiece is running at $url  (data: ${data.dir.canonicalPath})")
         println("Press Ctrl+C to stop.")
@@ -55,14 +67,30 @@ class Server(private val data: Data, private val port: Int) {
                     if (p == null || !p.ready) return send(ex, "{\"error\":\"not loaded\"}", 409)
                     val map = q["map"] ?: analysis.mapsOf(team).firstOrNull()?.map ?: error("no maps for team $team")
                     val phase = runCatching { Phase.valueOf(q["phase"] ?: "All") }.getOrDefault(Phase.All)
-                    val s = analysis.scout(team, map, q["side"] != "defense", phase)
-                    send(ex, json.encodeToString(Scout.serializer(), s))
+                    val attack = q["side"] != "defense"
+                    send(ex, view(team, map, attack, phase))
+                    prefetch(team, map)
                 }
                 path.startsWith("/api/") -> send(ex, "{\"error\":\"unknown\"}", 404)
                 else -> static(ex, if (path == "/") "index.html" else path.removePrefix("/"))
             }
         } catch (e: Exception) {
             send(ex, json.encodeToString(mapOf("error" to (e.message ?: e.toString()))), 500)
+        }
+    }
+
+    private fun view(team: String, map: String, attack: Boolean, phase: Phase): String {
+        val a = analysis   // the key names this analysis, so a view finished after a newer team loads is never served
+        return views.getOrPut("${System.identityHashCode(a)}|$team|$map|$attack|$phase") {
+            json.encodeToString(Scout.serializer(), a.scout(team, map, attack, phase))
+        }
+    }
+
+    /** Works out the other sides and phases of a map in the background, so the next click is answered at once. */
+    private fun prefetch(team: String, map: String) {
+        if (!prefetched.add("$team|$map")) return
+        prefetcher.submit {
+            for (attack in listOf(true, false)) for (phase in Phase.entries) runCatching { view(team, map, attack, phase) }
         }
     }
 
@@ -85,6 +113,8 @@ class Server(private val data: Data, private val port: Int) {
                 data.load(todo) { _, _ -> progress[team] = Progress(team, done.incrementAndGet(), ids.size, false) }
                     .forEach { loaded[it.id] = it }
                 analysis = Analysis(data, loaded.values.sortedBy { it.id })
+                views.clear()
+                prefetched.clear()
                 progress[team] = Progress(team, ids.size, ids.size, true)
             } catch (e: Exception) {
                 progress[team] = Progress(team, done.get(), ids.size, false, e.message ?: e.toString())

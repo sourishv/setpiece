@@ -14,7 +14,7 @@
   </div>
   <div class="pick">
     <label for="team">Opponent</label>
-    <input id="team" list="teams" placeholder="Type a team name…" autocomplete="off" spellcheck="false">
+    <input id="team" list="teams" placeholder="Type a team name to switch…" autocomplete="off" spellcheck="false">
     <datalist id="teams"></datalist>
     <span id="status" class="status"></span>
   </div>
@@ -61,13 +61,25 @@
       <h1 id="title">Pick an opponent</h1>
       <div id="record" class="record"></div>
     </div>
-    <div class="mapwrap">
-      <canvas id="map" width="1000" height="1000"></canvas>
+    <div class="mapwrap" id="mapwrap">
+      <div class="stack" id="stack">
+        <canvas id="bgmap"></canvas>
+        <canvas id="map"></canvas>
+      </div>
       <div id="tip" class="tip" hidden></div>
       <div id="empty" class="empty">
         <p><b>Setpiece</b> reads the GRID match data from your local clone and turns an opponent's past maps into a
           scouting sheet: where their utility goes, who holds the Operator and where, and where they plant.</p>
-        <p>Type a team above to start. Loading a team for the first time takes a few seconds.</p>
+        <div id="progress" hidden>
+          <p id="ptext">Reading matches…</p>
+          <div class="bar"><i id="pbar"></i></div>
+          <p class="dim note">The first time a team is opened, its matches are read from the compressed data files.
+            After that it opens instantly.</p>
+        </div>
+        <div id="quick" hidden>
+          <p>Pick an opponent, or type any team name above:</p>
+          <div id="quickteams" class="chips"></div>
+        </div>
       </div>
     </div>
     <div class="legend">

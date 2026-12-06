@@ -40,7 +40,7 @@ class Data(
         csv(File(dir, "meta/games.csv")).filter { it["title"] == "val" }.map {
             GameRow(
                 it["series_id"]!!, it["game_id"]!!, it["map"]!!, it["started_at"]!!,
-                it["team1_id"]!!, it["team1_name"]!!, it["team2_id"]!!, it["team2_name"]!!,
+                it["team1_id"]!!, it["team1_name"]!!.trim(), it["team2_id"]!!, it["team2_name"]!!.trim(),
                 it["winner_team_id"]!!, it["session_valid"]?.lowercase() != "false",
             )
         }
@@ -48,7 +48,7 @@ class Data(
 
     val teams: List<TeamRow> by lazy {
         csv(File(dir, "meta/teams.csv")).filter { it["title"] == "val" }.map {
-            TeamRow(it["team_id"]!!, it["name"]!!, it["series_count"]?.toIntOrNull() ?: 0, it["events"] ?: "")
+            TeamRow(it["team_id"]!!, it["name"]!!.trim(), it["series_count"]?.toIntOrNull() ?: 0, it["events"] ?: "")
         }.sortedByDescending { it.seriesCount }
     }
 
