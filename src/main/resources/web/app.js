@@ -126,6 +126,7 @@ function syncButtons() {
 // ------------------------------------------------------------------ panels
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const count = (n, noun) => n === 1 ? `1 ${noun}` : `${n} ${noun}s`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const when = t => t < 1500 ? "set-up" : `${Math.round(t / 1000)} s`;
 
@@ -377,10 +378,10 @@ function hover(e) {
   if (best.u) {
     const u = best.u;
     html = `<b>${u.id}. ${esc(u.player)}</b> · ${esc(u.agent)}<br>${esc(u.ability)}<br>` +
-      `${u.rounds} of ${u.ofRounds} rounds (${pct(u.rounds, u.ofRounds)}%), ${u.casts} casts<br>usually ${when(u.medianT) === "set-up" ? "set before the round goes live" : "at " + when(u.medianT)}`;
+      `${u.rounds} of ${u.ofRounds} rounds (${pct(u.rounds, u.ofRounds)}%), ${count(u.casts, "cast")}<br>usually ${when(u.medianT) === "set-up" ? "set before the round goes live" : "at " + when(u.medianT)}`;
   } else if (best.sp) {
     const sp = best.sp;
-    html = `<b>Operator spot O${sp.id}</b><br>${sp.kills} Operator kills from here, ${sp.openingKills} opening kills`;
+    html = `<b>Operator spot O${sp.id}</b><br>${count(sp.kills, "Operator kill")} from here, ${count(sp.openingKills, "opening kill")}`;
   } else {
     const si = best.si;
     html = `<b>${esc(si.label)}</b>` + (s.side === "attack" ? `<br>${si.plants} plants (${si.share}%), won ${si.wonAfter} of them` : "");
@@ -428,9 +429,11 @@ window.setpiece = {
     tip: $("tip").hidden ? "" : $("tip").textContent, highlight: S.hl?.id ?? null,
   }),
   reportText: () => S.scout ? reportText() : "",
-  /** Where setup marker n is on the page, in CSS pixels (for moving the real mouse onto it). */
-  marker: n => {
-    const u = S.scout.setups.find(u => u.id === n), r = canvas.getBoundingClientRect();
+  /** The current scouting view, as the server sent it. */
+  scout: () => JSON.stringify(S.scout),
+  /** Where setup marker n (or Operator spot n) is on the page, in CSS pixels (for moving the real mouse onto it). */
+  marker: (n, kind = "setup") => {
+    const u = (kind === "spot" ? S.scout.opSpots : S.scout.setups).find(u => u.id === n), r = canvas.getBoundingClientRect();
     return { x: r.left + view.x(u.x), y: r.top + view.y(u.y) };
   },
   /** Average milliseconds per repaint of the current view, over n repaints. */

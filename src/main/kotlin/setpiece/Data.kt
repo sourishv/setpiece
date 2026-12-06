@@ -18,10 +18,11 @@ data class TeamRow(val id: String, val name: String, val seriesCount: Int, val e
 /**
  * The local data clone (read only) and Setpiece's cache of compact records derived from it.
  * The clone lives outside this project: STL_DATA_DIR, or ../stl-hackathon-2026-grid-starter by default.
+ * The cache is ./cache, or SETPIECE_CACHE (the demo recording uses an empty one to show a first read).
  */
 class Data(
     val dir: File = File(System.getenv("STL_DATA_DIR") ?: "../stl-hackathon-2026-grid-starter"),
-    private val cacheDir: File = File("cache"),
+    private val cacheDir: File = File(System.getenv("SETPIECE_CACHE") ?: "cache"),
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 

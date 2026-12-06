@@ -18,12 +18,14 @@ export async function launch({ chrome = "C:/Program Files/Google/Chrome/Applicat
   let nextId = 1;
   const pending = new Map();
   const errors = [];
+  const listeners = {};   // CDP event name -> handlers
   ws.addEventListener("message", ev => {
     const msg = JSON.parse(ev.data);
     if (msg.id && pending.has(msg.id)) {
       const { ok, fail } = pending.get(msg.id); pending.delete(msg.id);
       msg.error ? fail(new Error(JSON.stringify(msg.error))) : ok(msg.result);
     }
+    for (const fn of listeners[msg.method] ?? []) fn(msg.params);
     if (msg.method === "Runtime.exceptionThrown") errors.push(msg.params.exceptionDetails.exception?.description ?? msg.params.exceptionDetails.text);
     if (msg.method === "Runtime.consoleAPICalled" && msg.params.type === "error") errors.push(msg.params.args.map(a => a.value ?? a.description).join(" "));
   });
@@ -53,5 +55,6 @@ export async function launch({ chrome = "C:/Program Files/Google/Chrome/Applicat
     await sleep(500);
     await rm(profile, { recursive: true, force: true }).catch(() => {});
   };
-  return { page, evaluate, shot, open, close, errors, sleep };
+  const on = (method, fn) => { (listeners[method] ??= []).push(fn); };
+  return { page, browser: send, evaluate, shot, open, close, errors, sleep, on };
 }

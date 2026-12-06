@@ -1,11 +1,9 @@
 // End-to-end check of the web app on the real data: starts its own server, drives headless Chrome, takes screenshots.
 // Run from the project root after `./gradlew installDist`:  node tools/e2e.mjs
-import { spawn, execSync } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { launch } from "./cdp.mjs";
+import { startServer } from "./server.mjs";
 
-const PORT = 7980;
-const BASE = `http://127.0.0.1:${PORT}/`;
 const SHOTS = "build/shots";
 await mkdir(SHOTS, { recursive: true });
 
@@ -16,30 +14,12 @@ const check = (ok, what, detail = "") => {
   console.log(`${ok ? "ok  " : "FAIL"} ${what}${detail ? "  (" + detail + ")" : ""}`);
 };
 
-// The server, as a judge would run it (installDist's launcher), on a port of its own.
-const win = process.platform === "win32";
-const server = spawn(win ? "cmd" : "sh", win ? ["/c", "build\\install\\setpiece\\bin\\setpiece.bat"] : ["build/install/setpiece/bin/setpiece"],
-  { env: { ...process.env, SETPIECE_PORT: String(PORT), SETPIECE_NO_BROWSER: "1" }, stdio: ["ignore", "pipe", "pipe"] });
-let log = "";
-server.stdout.on("data", d => { log += d; });
-server.stderr.on("data", d => { log += d; });
-const stopServer = () => {
-  if (win) { try { execSync(`taskkill /pid ${server.pid} /T /F`, { stdio: "ignore" }); } catch { } }
-  else server.kill();
-};
-
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function up() {
-  for (let i = 0; i < 120; i++) {
-    try { if ((await fetch(BASE)).ok) return true; } catch { }
-    await sleep(250);
-  }
-  return false;
-}
-
+const server = await startServer(7980);
+const BASE = server.base;
 const b = await launch();
 try {
-  check(await up(), "server starts", log.trim().split("\n")[0]);
+  check(server.up, "server starts", server.log.trim().split("\n")[0]);
   const state = async () => JSON.parse(await b.evaluate("window.setpiece ? setpiece.state() : '{}'"));
   const until = async (pred, ms = 20000) => {
     const t0 = Date.now();
@@ -115,7 +95,7 @@ try {
   check(false, "test ran to the end", e.message);
 } finally {
   await b.close();
-  stopServer();
+  server.stop();
 }
 console.log(`\n${checks - failures}/${checks} checks passed`);
 process.exit(failures ? 1 : 0);
