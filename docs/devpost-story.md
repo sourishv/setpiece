@@ -31,7 +31,7 @@ name at the top to switch. Every number on screen comes from the GRID match data
 
 **Scouting an opponent, Team Liquid Visa** (Game Changers Brazil) on Split defense (20 maps, 218 rounds):
 - jelly (Raze) has the Operator in 82 of 218 rounds (38%), with 74 kills, 23 of them opening kills. 31% of those kills
-  come in the first 20 s, 45% at 20–60 s and 24% after 60 s, so the Operator is mostly a mid-round threat.
+  come in the first 20 s, 45% at 20–60 s and 24% after 60 s: most of the danger is after the opening.
 - jelly died holding the Operator 43 times. The red crosses show where.
 
 ## How we built it
@@ -61,8 +61,8 @@ name at the top to switch. Every number on screen comes from the GRID match data
   outline now sits on its own canvas underneath and is drawn only when the size changes, so a repaint takes about 6 ms.
   The server also prepares every side and phase of the current map in the background, so a filter click answers in
   about 0.1 s.
-- **An empty first screen.** Users saw nothing until they searched for a team, then had to wait. Setpiece now opens on
-  Cloud9 straight away, offers the most-played teams as one-click chips, and shows a progress bar while a new team is
+- **An empty first screen.** At first the page showed nothing until you searched for a team, then made you wait.
+  Setpiece now opens on Cloud9 straight away, offers the most-played teams as one-click chips, and shows a progress bar while a new team is
   read.
 - **Messy names.** One team's name ends with a space in the data, so it couldn't be picked. Names are trimmed everywhere.
 - **IDE inspections that silently checked nothing.** Run headless, IntelliJ's inspector sometimes exits without writing
