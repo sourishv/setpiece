@@ -71,6 +71,7 @@ class Server(private val data: Data, private val port: Int) {
                     send(ex, view(team, map, attack, phase))
                     prefetch(team, map)
                 }
+
                 path.startsWith("/api/") -> send(ex, "{\"error\":\"unknown\"}", 404)
                 else -> static(ex, if (path == "/") "index.html" else path.removePrefix("/"))
             }
@@ -90,7 +91,14 @@ class Server(private val data: Data, private val port: Int) {
     private fun prefetch(team: String, map: String) {
         if (!prefetched.add("$team|$map")) return
         prefetcher.submit {
-            for (attack in listOf(true, false)) for (phase in Phase.entries) runCatching { view(team, map, attack, phase) }
+            for (attack in listOf(true, false)) for (phase in Phase.entries) runCatching {
+                view(
+                    team,
+                    map,
+                    attack,
+                    phase
+                )
+            }
         }
     }
 
@@ -147,8 +155,9 @@ class Server(private val data: Data, private val port: Int) {
         ex.responseBody.use { it.write(bytes) }
     }
 
-    private fun query(raw: String?): Map<String, String> = raw.orEmpty().split('&').filter { it.contains('=') }.associate {
-        val (k, v) = it.split('=', limit = 2)
-        URLDecoder.decode(k, Charsets.UTF_8) to URLDecoder.decode(v, Charsets.UTF_8)
-    }
+    private fun query(raw: String?): Map<String, String> =
+        raw.orEmpty().split('&').filter { it.contains('=') }.associate {
+            val (k, v) = it.split('=', limit = 2)
+            URLDecoder.decode(k, Charsets.UTF_8) to URLDecoder.decode(v, Charsets.UTF_8)
+        }
 }

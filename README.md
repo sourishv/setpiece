@@ -44,6 +44,15 @@ Two text commands are also available:
 ./gradlew run --args="report 79 lotus attack Buy"         # print a scouting report: team, map, side, phase
 ```
 
+## Open it in IntelliJ IDEA
+
+Open the folder in IntelliJ IDEA. It imports the Gradle project, and two shared run configurations appear:
+- **Setpiece (web app)** starts the server and opens the page.
+- **Scouting report (Cloud9, Lotus attack, set-up)** prints a report in the Run window.
+
+The project's code style and inspection profile are in `.idea/`. `tools/idea-check.ps1` runs IDEA's formatter and
+inspections headless, and every change was checked with it.
+
 ## Test it
 
 `node tools/e2e.mjs` (after `./gradlew installDist`, with Node 22 and Chrome installed) starts its own server on port

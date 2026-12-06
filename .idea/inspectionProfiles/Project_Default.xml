@@ -1,0 +1,11 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <!-- Headless Kotlin Multiplatform import does not link jsMain to commonMain, so these report
+         declarations used from the browser code as unused. The JVM and browser builds check them. -->
+    <inspection_tool class="unused" enabled="false" level="WARNING" enabled_by_default="false" />
+    <inspection_tool class="UnnecessaryModuleDependencyInspection" enabled="false" level="WARNING" enabled_by_default="false" />
+    <!-- British/American spelling preferences in comments. -->
+    <inspection_tool class="GrazieStyle" enabled="false" level="WARNING" enabled_by_default="false" />
+  </profile>
+</component>

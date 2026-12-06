@@ -15,6 +15,7 @@ fun main(args: Array<String>) {
             val port = System.getenv("SETPIECE_PORT")?.toIntOrNull() ?: 7979
             Server(data, port).start(open = "--no-browser" !in args && System.getenv("SETPIECE_NO_BROWSER") == null)
         }
+
         "index" -> {
             val team = args.getOrNull(1) ?: "79"
             val ids = data.seriesOf(team)
@@ -29,10 +30,13 @@ fun main(args: Array<String>) {
             println("casts: ${casts.size}, with aim: ${casts.count { it.ax != null }}, buy phase: ${casts.count { it.t < 0 }}")
             println("kills: ${kills.size}, operator: ${kills.count { it.weapon == "operator" }}, first kills: ${kills.count { it.first }}")
             println("plants: ${rounds.count { it.plant != null }}, rounds with an Operator: ${rounds.count { it.operators.isNotEmpty() }}")
-            println("weapons: " + kills.groupingBy { it.weapon }.eachCount().entries.sortedByDescending { it.value }.take(8))
-            println("abilities: " + casts.groupingBy { it.ability }.eachCount().entries.sortedByDescending { it.value }.take(10))
+            println("weapons: " + kills.groupingBy { it.weapon }.eachCount().entries.sortedByDescending { it.value }
+                .take(8))
+            println("abilities: " + casts.groupingBy { it.ability }.eachCount().entries.sortedByDescending { it.value }
+                .take(10))
             println("rounds without attackers: ${rounds.count { it.attackers.isEmpty() }}, without winner: ${rounds.count { it.winner == null }}")
         }
+
         "report" -> {
             val team = args.getOrNull(1) ?: "79"
             val series = data.load(data.seriesOf(team))
@@ -41,11 +45,12 @@ fun main(args: Array<String>) {
             val attack = (args.getOrNull(3) ?: "attack") == "attack"
             val phase = Phase.valueOf(args.getOrNull(4) ?: "All")
             val s = a.scout(team, map, attack, phase)
-            println("${s.teamName} · $map · ${s.side} · ${phase.label} · ${s.games.size} maps, ${s.rounds} rounds")
+            println("${s.teamName} | $map | ${s.side} | ${phase.label} | ${s.games.size} maps, ${s.rounds} rounds")
             s.report.forEach { println("- [${it.kind}] ${it.text}") }
             println("setups: ${s.setups.size}, op players: ${s.operator.size}, op spots: ${s.opSpots.size}, sites: ${s.sites.map { it.label + "=" + it.plants }}")
             println("outline: ${s.outline.size}x${s.outline.firstOrNull()?.length} cells, filled ${s.outline.sumOf { r -> r.count { it == '#' } }}")
         }
+
         else -> println("usage: index <teamId> | report <teamId> [map] [attack|defense] [Buy|Opening|Mid|Late|PostPlant|All]")
     }
 }

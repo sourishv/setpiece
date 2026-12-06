@@ -28,7 +28,7 @@ class Data(
     init {
         require(File(dir, "val/series.csv").exists()) {
             "GRID data not found at ${dir.absolutePath}. Clone https://github.com/cloud9esports/stl-hackathon-2026-grid-starter " +
-                "next to this project, or set STL_DATA_DIR."
+                    "next to this project, or set STL_DATA_DIR."
         }
     }
 
@@ -103,20 +103,31 @@ class Data(
                 val c = text[i]
                 if (quoted) {
                     if (c == '"') {
-                        if (i + 1 < text.length && text[i + 1] == '"') { cell.append('"'); i++ } else quoted = false
+                        if (i + 1 < text.length && text[i + 1] == '"') {
+                            cell.append('"'); i++
+                        } else quoted = false
                     } else cell.append(c)
                 } else when (c) {
                     '"' -> quoted = true
-                    ',' -> { row.add(cell.toString()); cell.clear() }
+                    ',' -> {
+                        row.add(cell.toString()); cell.clear()
+                    }
+
                     '\r' -> {}
-                    '\n' -> { row.add(cell.toString()); cell.clear(); rows.add(row); row = ArrayList() }
+                    '\n' -> {
+                        row.add(cell.toString()); cell.clear(); rows.add(row); row = ArrayList()
+                    }
+
                     else -> cell.append(c)
                 }
                 i++
             }
-            if (cell.isNotEmpty() || row.isNotEmpty()) { row.add(cell.toString()); rows.add(row) }
+            if (cell.isNotEmpty() || row.isNotEmpty()) {
+                row.add(cell.toString()); rows.add(row)
+            }
             val head = rows.firstOrNull() ?: return emptyList()
-            return rows.drop(1).filter { it.size > 1 }.map { r -> head.indices.associate { head[it] to r.getOrElse(it) { "" } } }
+            return rows.drop(1).filter { it.size > 1 }
+                .map { r -> head.indices.associate { head[it] to r.getOrElse(it) { "" } } }
         }
     }
 }

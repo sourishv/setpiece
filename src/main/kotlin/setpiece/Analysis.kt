@@ -30,7 +30,15 @@ data class Setup(
 )
 
 @Serializable
-data class OpSpot(val id: Int, val x: Float, val y: Float, val kills: Int, val openingKills: Int, val tx: Float, val ty: Float)
+data class OpSpot(
+    val id: Int,
+    val x: Float,
+    val y: Float,
+    val kills: Int,
+    val openingKills: Int,
+    val tx: Float,
+    val ty: Float
+)
 
 @Serializable
 data class OpPlayer(
@@ -39,7 +47,15 @@ data class OpPlayer(
 )
 
 @Serializable
-data class Site(val id: Int, val label: String, val x: Float, val y: Float, val plants: Int, val share: Int, val wonAfter: Int)
+data class Site(
+    val id: Int,
+    val label: String,
+    val x: Float,
+    val y: Float,
+    val plants: Int,
+    val share: Int,
+    val wonAfter: Int
+)
 
 @Serializable
 data class Finding(val kind: String, val text: String, val ref: Int? = null)
@@ -48,7 +64,14 @@ data class Finding(val kind: String, val text: String, val ref: Int? = null)
 data class MapCount(val map: String, val games: Int)
 
 @Serializable
-data class GameInfo(val series: String, val event: String, val date: String, val opponent: String, val score: String, val won: Boolean)
+data class GameInfo(
+    val series: String,
+    val event: String,
+    val date: String,
+    val opponent: String,
+    val score: String,
+    val won: Boolean
+)
 
 @Serializable
 data class Scout(
@@ -77,7 +100,6 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
             .groupingBy { it.map }.eachCount().map { MapCount(it.key, it.value) }.sortedByDescending { it.games }
 
     fun scout(team: String, map: String, attack: Boolean, phase: Phase): Scout {
-        val seriesById = all.associateBy { it.id }
         val games = all.flatMap { s -> s.games.map { s.id to it } }
             .filter { (_, g) -> g.map == map && g.teams.any { it.id == team } }
             .sortedBy { it.second.startedAt }
@@ -107,7 +129,11 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
         // Utility setups: casts by this team in the phase, grouped by caster, ability, place and aim.
         class Cluster(val pid: String, val ability: String) {
             val casts = ArrayList<Pair<Cast, Int>>()   // cast, round key
-            var x = 0f; var y = 0f; var ax = 0f; var ay = 0f; var aimN = 0
+            var x = 0f
+            var y = 0f
+            var ax = 0f
+            var ay = 0f
+            var aimN = 0
             fun add(c: Cast, key: Int) {
                 casts.add(c to key)
                 val n = casts.size
@@ -116,6 +142,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
                     aimN++; ax += (c.ax - ax) / aimN; ay += (c.ay - ay) / aimN
                 }
             }
+
             fun fits(c: Cast): Boolean {
                 if (hypot(c.x - x, c.y - y) > PLACE_CM) return false
                 if (aimN == 0 || c.ax == null || c.ay == null) return true
@@ -125,6 +152,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
                 return Math.toDegrees(acos(cos.toDouble())) < AIM_DEG
             }
         }
+
         val clusters = ArrayList<Cluster>()
         rounds.forEachIndexed { key, (_, _, r) ->
             for (c in r.casts) {
@@ -163,18 +191,29 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
         val opKills = rounds.flatMap { (_, _, r) -> r.kills.filter { it.weapon == "operator" && mine(it.k) } }
         val spots = ArrayList<MutableList<Kill>>()
         for (k in opKills) {
-            val home = spots.firstOrNull { s -> hypot(k.kx - s.map { it.kx }.average().toFloat(), k.ky - s.map { it.ky }.average().toFloat()) < OP_SPOT_CM }
+            val home = spots.firstOrNull { s ->
+                hypot(
+                    k.kx - s.map { it.kx }.average().toFloat(),
+                    k.ky - s.map { it.ky }.average().toFloat()
+                ) < OP_SPOT_CM
+            }
             if (home != null) home.add(k) else spots.add(mutableListOf(k))
         }
         val opSpots = spots.filter { it.size >= 2 }.sortedByDescending { it.size }.take(6).mapIndexed { i, s ->
             OpSpot(
-                i + 1, s.map { it.kx }.average().toFloat(), s.map { it.ky }.average().toFloat(), s.size, s.count { it.first },
-                s.map { it.vx }.average().toFloat(), s.map { it.vy }.average().toFloat(),
+                i + 1,
+                s.map { it.kx }.average().toFloat(),
+                s.map { it.ky }.average().toFloat(),
+                s.size,
+                s.count { it.first },
+                s.map { it.vx }.average().toFloat(),
+                s.map { it.vy }.average().toFloat(),
             )
         }
 
         // Plant sites, from every plant on this map in the loaded data (both teams), then this team's share.
-        val allPlants = all.flatMap { it.games }.filter { it.map == map }.flatMap { g -> g.rounds.mapNotNull { it.plant } }
+        val allPlants =
+            all.flatMap { it.games }.filter { it.map == map }.flatMap { g -> g.rounds.mapNotNull { it.plant } }
         val centres = sites(allPlants.map { it.x to it.y }, if (map in THREE_SITES) 3 else 2)
         val myPlants = rounds.filter { attack && it.third.plant != null }
         val siteLabels = labels(centres)
@@ -205,7 +244,21 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
         }
 
         val sideWord = if (attack) "attack" else "defense"
-        val report = report(teamName, map, sideWord, phase, rounds.size, roundsWon, openingWon, openingConverted, setups, opPlayers, opSpots, sites, attack)
+        val report = report(
+            teamName,
+            map,
+            sideWord,
+            phase,
+            rounds.size,
+            roundsWon,
+            openingWon,
+            openingConverted,
+            setups,
+            opPlayers,
+            opSpots,
+            sites,
+            attack
+        )
         return Scout(
             team, teamName, map, sideWord, phase.name, bounds, outline.first, outline.second, mapsOf(team), gameInfos,
             rounds.size, roundsWon, openingWon, openingConverted, setups, opPlayers, opSpots, sites, postPlant, report,
@@ -245,7 +298,9 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
         while (cs.size < k) cs.add(points.maxBy { p -> cs.minOf { hypot(it.first - p.first, it.second - p.second) } })
         repeat(20) {
             val groups = points.groupBy { nearest(cs, it) }
-            for (i in cs.indices) groups[i]?.let { g -> cs[i] = g.map { it.first }.average().toFloat() to g.map { it.second }.average().toFloat() }
+            for (i in cs.indices) groups[i]?.let { g ->
+                cs[i] = g.map { it.first }.average().toFloat() to g.map { it.second }.average().toFloat()
+            }
         }
         return cs
     }
@@ -288,7 +343,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
         if (n >= 5) out += Finding(
             "opening",
             "Opening duels: they get the first kill in $openWon of $n rounds (${pct(openWon, n)}%) and convert " +
-                "${pct(openConv, openWon)}% of those into a round win.",
+                    "${pct(openConv, openWon)}% of those into a round win.",
         )
         for (s in setups.take(4)) {
             val dir = direction(s.ax, s.ay).let { if (it.isEmpty()) "" else ", aimed $it" }
@@ -296,22 +351,28 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
             out += Finding(
                 "setup",
                 "${s.player} (${s.agent}) uses ${s.ability} from marker ${s.id}$dir in ${s.rounds} of ${s.ofRounds} rounds " +
-                    "(${pct(s.rounds, s.ofRounds)}%), $t.",
+                        "(${pct(s.rounds, s.ofRounds)}%), $t.",
                 s.id,
             )
         }
         if (setups.isEmpty()) out += Finding("setup", "No utility in this phase repeats in two or more rounds.")
         if (phase != Phase.All && phase != Phase.Buy && setups.size < 3) {
-            out += Finding("hint", "Try “Whole round” or “Buy phase” to see utility placed outside ${phase.label.lowercase()}.")
+            out += Finding(
+                "hint",
+                "Try “Whole round” or “Buy phase” to see utility placed outside ${phase.label.lowercase()}."
+            )
         }
         val op = ops.firstOrNull { it.rounds > 0 }
         if (op != null) {
             val spot = spots.firstOrNull()
+            val share = pct(op.rounds, op.ofRounds)
+            val kills = count(op.kills, "kill")
+            val died = count(op.diedHolding, "time")
+            val most = spot?.let { " Most Operator kills (${it.kills}) come from Operator spot ${it.id}." } ?: ""
             out += Finding(
                 "operator",
-                "${op.player} (${op.agent}) has the Operator in ${op.rounds} of ${op.ofRounds} rounds (${pct(op.rounds, op.ofRounds)}%): " +
-                    "${op.kills} kills with it, ${op.openingKills} of them opening kills; died holding it ${op.diedHolding} times." +
-                    (spot?.let { " Most Operator kills (${it.kills}) come from Operator spot ${it.id}." } ?: ""),
+                "${op.player} (${op.agent}) has the Operator in ${op.rounds} of ${op.ofRounds} rounds ($share%): " +
+                        "$kills with it, ${op.openingKills} of them opening kills; died holding it $died.$most",
                 spot?.id,
             )
         } else out += Finding("operator", "No Operator buys by $team on $mapName $side in the loaded matches.")
@@ -341,3 +402,6 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
  * (The supplement README notes that buy-phase casts are often missing from, or late in, the GRID feed.)
  */
 const val LIVE_MS = 1500
+
+/** "1 kill", "3 kills". */
+fun count(n: Int, noun: String) = if (n == 1) "1 $noun" else "$n ${noun}s"

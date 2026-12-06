@@ -56,8 +56,9 @@ object Extract {
             val id = o["grid_event_id"].str() ?: continue
             val quality = o["quality"].str()
             val frame: JsonObject? = when (quality) {
-                "gap_exceeded" -> listOf(o["frame_before"].obj(), o["frame_after"].obj()).filterNotNull()
+                "gap_exceeded" -> listOfNotNull(o["frame_before"].obj(), o["frame_after"].obj())
                     .minByOrNull { kotlin.math.abs(it["offset_ms"].num() ?: 1e9) }
+
                 "missing_both" -> null
                 else -> o["interpolated"].obj()
             }
@@ -68,7 +69,11 @@ object Extract {
             var ay = v?.get("y").num()
             if (ax != null && ay != null) {
                 val len = kotlin.math.sqrt(ax * ax + ay * ay)
-                if (len > 1e-3) { ax /= len; ay /= len } else { ax = null; ay = null }
+                if (len > 1e-3) {
+                    ax /= len; ay /= len
+                } else {
+                    ax = null; ay = null
+                }
             }
             out[id] = Aim(
                 p["x"].num()!!.toFloat(), p["y"].num()!!.toFloat(), ax?.toFloat(), ay?.toFloat(), o["slot"].str(),
@@ -106,12 +111,12 @@ object Extract {
                 val actor = o["actor"].obj() ?: JsonObject(emptyMap())
                 val target = o["target"].obj() ?: JsonObject(emptyMap())
                 if (type.endsWith("-!started-game")) {
-                    target.get("id").str()?.let { rolledBack.add(it) }
+                    target["id"].str()?.let { rolledBack.add(it) }
                     continue
                 }
                 when (type) {
                     "game-started-round" -> {
-                        val st = actor.get("state").obj() ?: continue
+                        val st = actor["state"].obj() ?: continue
                         val gid = st["id"].str() ?: continue
                         val g = games.getOrPut(gid) {
                             val map = st["map"].obj()
@@ -120,7 +125,12 @@ object Extract {
                             val max = b?.get("max").obj()
                             GameBuild(
                                 gid, map?.get("name").str() ?: "unknown",
-                                listOf(min?.get("x").num() ?: 0.0, min?.get("y").num() ?: 0.0, max?.get("x").num() ?: 0.0, max?.get("y").num() ?: 0.0),
+                                listOf(
+                                    min?.get("x").num() ?: 0.0,
+                                    min?.get("y").num() ?: 0.0,
+                                    max?.get("x").num() ?: 0.0,
+                                    max?.get("y").num() ?: 0.0
+                                ),
                                 st["startedAt"].str() ?: env["occurredAt"].str()!!,
                             )
                         }
@@ -142,29 +152,33 @@ object Extract {
                             ?.get("sequenceNumber")?.jsonPrimitive?.intOrNull ?: (g.rounds.size + 1)
                         round = RoundBuild(n, attackers ?: "").also { it.startedAt = at; g.rounds[n] = it }
                     }
+
                     "round-ended-freezetime" -> {
                         val r = round ?: continue
                         r.liveAt = at
                         val game = gameFrom(o["seriesState"].obj()) ?: continue
                         for ((_, p) in playersOf(game)) {
                             val items = p["inventory"].obj()?.get("items").arr().orEmpty()
-                            if (items.any { it.obj()?.get("id").str() == "operator" }) p["id"].str()?.let { r.operators.add(it) }
+                            if (items.any { it.obj()?.get("id").str() == "operator" }) p["id"].str()
+                                ?.let { r.operators.add(it) }
                         }
                     }
+
                     "player-used-ability" -> {
                         val r = round ?: continue
-                        val pid = actor.get("id").str() ?: continue
-                        val ability = target.get("id").str() ?: continue
+                        val pid = actor["id"].str() ?: continue
+                        val ability = target["id"].str() ?: continue
                         val aim = aims[o["id"].str()]
                         val p = actor["state"].obj()?.get("game").obj()?.pos()
                         val x = aim?.x ?: p?.first ?: continue
                         val y = aim?.y ?: p?.second ?: continue
                         r.casts.add(Cast(r.t(at), pid, ability, aim?.slot, x, y, aim?.ax, aim?.ay))
                     }
+
                     "player-killed-player" -> {
                         val r = round ?: continue
-                        val ks = actor.get("state").obj()
-                        val vs = target.get("state").obj()
+                        val ks = actor["state"].obj()
+                        val vs = target["state"].obj()
                         val kp = ks?.get("game").obj()?.pos() ?: continue
                         val vp = vs?.get("game").obj()?.pos() ?: continue
                         val delta = actor["stateDelta"].obj()
@@ -178,9 +192,10 @@ object Extract {
                             ),
                         )
                     }
+
                     "player-completed-plantBomb" -> {
                         val r = round ?: continue
-                        val pid = actor.get("id").str() ?: continue
+                        val pid = actor["id"].str() ?: continue
                         val p = actor["state"].obj()?.get("game").obj()?.pos() ?: continue
                         val alive = ArrayList<Pos>()
                         gameFrom(o["seriesState"].obj())?.let { game ->
@@ -192,8 +207,9 @@ object Extract {
                         }
                         r.plant = Plant(r.t(at), pid, p.first, p.second, alive)
                     }
-                    "team-won-round" -> round?.winner = actor.get("id").str()
-                    "team-won-game" -> cur?.winner = actor.get("id").str()
+
+                    "team-won-round" -> round?.winner = actor["id"].str()
+                    "team-won-game" -> cur?.winner = actor["id"].str()
                 }
             }
         }
