@@ -151,7 +151,8 @@ try {
   sc = await scout();
   const o = sc.operator[0], sp = sc.opSpots[0];
   caption(`${team} on Split defense. The Operator profile: ${o.player} has it in ${o.rounds} of ${o.ofRounds} defense rounds, ` +
-    `with ${o.kills} kills, ${o.openingKills} of them opening kills.`);
+    `with ${o.kills} kills. ${Math.round(100 * o.killTimes.filter(t => t < 20000).length / o.killTimes.length)}% of those kills ` +
+    `come in the first 20 s of the round.`);
   await move(await at(sel("#ops tbody tr[data-p]")), 900);
   await sleep(4600);
 
