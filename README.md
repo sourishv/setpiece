@@ -23,7 +23,7 @@ Filter by map, side (attack or defense) and phase of the round: set-up (buy phas
 ## Download (no build needed)
 
 The [latest release](https://github.com/sourishv/setpiece/releases/latest) has two zips. Neither contains match data:
-the GRID data is licensed for use on your own machine, so you clone it yourself (step 1 below).
+the GRID data is licensed for use on your own machine, so you clone it yourself (the first command under "Run it" below).
 - **setpiece-windows-x64.zip** includes its own Java runtime. Unzip it next to the data clone and double-click
   `Setpiece.bat`.
 - **setpiece-any-os.zip** needs Java 21. Unzip it next to the data clone and run `bin/setpiece` (or `bin\setpiece.bat`).
