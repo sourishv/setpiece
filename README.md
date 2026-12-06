@@ -9,8 +9,9 @@ maps into a scouting sheet:
 - **Repeated utility.** Every ability the team cast, clustered by player, ability, cast position and aim direction.
   A setup counts only when it appears in two or more rounds. The map shows where it was cast from and which way it was
   aimed, and the table shows how often (for example "Toxic Screen, 72 of 155 attack rounds, set up in the buy phase").
-- **Operator profile.** Who buys the Operator and how often, their kills and opening kills with it, the lines from
-  shooter to victim, the spots most kills come from, and where they died holding it.
+- **Operator profile.** Who buys the Operator and how often, their kills and opening kills with it, when in the round
+  those kills happen (first 20 s, 20–60 s, after 60 s), the lines from shooter to victim, the spots most kills come
+  from, and where they died holding it.
 - **Plant sites and post-plant.** Which site they plant and how often they win after planting, and where their
   players stand once the spike is down.
 - **Opening duels.** How often they get the round's first kill, and how often that turns into a round win.

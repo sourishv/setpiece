@@ -13,7 +13,7 @@ enum class Phase(val label: String) {
 
     fun has(t: Int, plantT: Int?): Boolean = when (this) {
         Buy -> t < LIVE_MS
-        Opening -> t in LIVE_MS until 20_000
+        Opening -> t in LIVE_MS until EARLY_MS
         Mid -> t in 20_000 until 60_000
         Late -> t >= 60_000
         PostPlant -> plantT != null && t > plantT
@@ -37,13 +37,15 @@ data class OpSpot(
     val kills: Int,
     val openingKills: Int,
     val tx: Float,
-    val ty: Float
+    val ty: Float,
+    val early: Int,
 )
 
 @Serializable
 data class OpPlayer(
     val player: String, val agent: String, val rounds: Int, val ofRounds: Int, val kills: Int, val openingKills: Int,
     val diedHolding: Int, val lines: List<List<Float>>, val deaths: List<List<Float>>,
+    val killTimes: List<Int>,
 )
 
 @Serializable
@@ -185,6 +187,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
             OpPlayer(
                 p.name, agent(p.agent), held.size, rounds.size, kills.size, kills.count { it.first },
                 died.size, kills.map { listOf(it.kx, it.ky, it.vx, it.vy) }, died.map { listOf(it.vx, it.vy) },
+                kills.map { it.t },
             )
         }.sortedByDescending { it.rounds + it.kills }
 
@@ -208,6 +211,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
                 s.count { it.first },
                 s.map { it.vx }.average().toFloat(),
                 s.map { it.vy }.average().toFloat(),
+                s.count { it.t < EARLY_MS },
             )
         }
 
@@ -323,6 +327,16 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
         }.let { names -> names.mapIndexed { i, n -> if (names.count { it == n } > 1) "$n ${i + 1}" else n } }
     }
 
+    /** When in the round the Operator kills happen, as shares of all of them. */
+    private fun timing(ts: List<Int>): String {
+        if (ts.size < 3) return ""
+        val early = ts.count { it < EARLY_MS }
+        val mid = ts.count { it in EARLY_MS until 60_000 }
+        val late = ts.size - early - mid
+        return " Kills with it: ${pct(early, ts.size)}% in the first 20 s, ${pct(mid, ts.size)}% at 20–60 s " +
+                "and ${pct(late, ts.size)}% after 60 s."
+    }
+
     private fun pct(a: Int, b: Int) = if (b == 0) 0 else (100.0 * a / b).roundToInt()
 
     private fun direction(ax: Float?, ay: Float?): String {
@@ -368,11 +382,15 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
             val share = pct(op.rounds, op.ofRounds)
             val kills = count(op.kills, "kill")
             val died = count(op.diedHolding, "time")
-            val most = spot?.let { " Most Operator kills (${it.kills}) come from Operator spot ${it.id}." } ?: ""
+            val most = spot?.let {
+                " Most Operator kills (${it.kills}) come from Operator spot ${it.id}, " +
+                        "${it.early} of them in the first 20 s."
+            } ?: ""
             out += Finding(
                 "operator",
                 "${op.player} (${op.agent}) has the Operator in ${op.rounds} of ${op.ofRounds} rounds ($share%): " +
-                        "$kills with it, ${op.openingKills} of them opening kills; died holding it $died.$most",
+                        "$kills with it, ${op.openingKills} of them opening kills; died holding it $died." +
+                        timing(op.killTimes) + most,
                 spot?.id,
             )
         } else out += Finding("operator", "No Operator buys by $team on $mapName $side in the loaded matches.")
@@ -402,6 +420,7 @@ class Analysis(private val data: Data, private val all: List<SeriesRec>) {
  * (The supplement README notes that buy-phase casts are often missing from, or late in, the GRID feed.)
  */
 const val LIVE_MS = 1500
+const val EARLY_MS = 20_000
 
 /** "1 kill", "3 kills". */
 fun count(n: Int, noun: String) = if (n == 1) "1 $noun" else "$n ${noun}s"

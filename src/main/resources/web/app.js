@@ -381,7 +381,7 @@ function hover(e) {
       `${u.rounds} of ${u.ofRounds} rounds (${pct(u.rounds, u.ofRounds)}%), ${count(u.casts, "cast")}<br>usually ${when(u.medianT) === "set-up" ? "set before the round goes live" : "at " + when(u.medianT)}`;
   } else if (best.sp) {
     const sp = best.sp;
-    html = `<b>Operator spot O${sp.id}</b><br>${count(sp.kills, "Operator kill")} from here, ${count(sp.openingKills, "opening kill")}`;
+    html = `<b>Operator spot O${sp.id}</b><br>${count(sp.kills, "Operator kill")} from here, ${count(sp.openingKills, "opening kill")}<br>${sp.early} of ${sp.kills} in the first 20 s`;
   } else {
     const si = best.si;
     html = `<b>${esc(si.label)}</b>` + (s.side === "attack" ? `<br>${si.plants} plants (${si.share}%), won ${si.wonAfter} of them` : "");
