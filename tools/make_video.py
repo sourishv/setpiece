@@ -70,8 +70,8 @@ def title_card() -> Image.Image:
     img = background()
     d = ImageDraw.Draw(img)
     spaced(d, (160, 330), "SETPIECE", font(120, True), 22, TEXT)
-    d.text((164, 500), "Scout a VALORANT opponent's utility setups and Operator habits", font=font(46), fill=TEXT)
-    d.text((164, 562), "from real pro and Game Changers matches.", font=font(46), fill=TEXT)
+    d.text((164, 500), "Scout a VALORANT opponent from real pro and Game Changers matches:", font=font(46), fill=TEXT)
+    d.text((164, 562), "utility setups, the Operator, sites, economy and players, by callout.", font=font(46), fill=TEXT)
     d.text((164, 680), "Runs on your machine, on the GRID match data from the hackathon's data repository.", font=font(32), fill=DIM)
     d.text((164, 940), "Cloud9 × JetBrains \u201cSky's The Limit\u201d hackathon · Category 1: VALORANT tactical scouting",
            font=font(28), fill=DIM)
@@ -94,9 +94,9 @@ def how_card() -> Image.Image:
     steps = [
         ("GRID event feed", "Each series file is streamed from its .zst archive, never unpacked to disk.", ACCENT),
         ("Ability supplement", "Where the caster stood and aimed, joined to the feed on the GRID event ID.", ACCENT),
-        ("Round records", "Casts, kills, plants and who held an Operator, cached on your machine.", OP),
-        ("Clustering", "Same player and ability, within 4.5 m, aimed within 25°, in 2 or more rounds.", OP),
-        ("Scouting sheet", "Map, report and tables, served only on 127.0.0.1.", (79, 224, 176)),
+        ("Round records", "Casts, kills, plants, buys, damage and how each round ended, cached on your machine.", OP),
+        ("Riot's map data", "Sites and callouts by position: the feed's coordinates are the game's own.", OP),
+        ("Scouting sheet", "Minimap, report and tables, served only on 127.0.0.1.", (79, 224, 176)),
     ]
     bw, gap, y0 = 300, 50, 300
     for i, (label, body, accent) in enumerate(steps):
@@ -107,9 +107,9 @@ def how_card() -> Image.Image:
             d.line([(ax, y0 + 165), (ax + gap - 18, y0 + 165)], fill=DIM, width=4)
             d.polygon([(ax + gap - 16, y0 + 155), (ax + gap - 4, y0 + 165), (ax + gap - 16, y0 + 175)], fill=DIM)
     notes = [
-        "The feed doesn't name bomb sites, so Setpiece finds them by clustering every plant on the map.",
-        "Utility placed in the buy phase is reported when the round goes live, so the first 1.5 s count as set-up.",
-        "Map outlines are drawn from where players stood. No game art is used.",
+        "Setups: same player and ability, within 4.5 m, aimed within 25°, in 2 or more rounds.",
+        "Every plant is named by its nearest site, every spot by its nearest callout (valorant-api.com).",
+        "Buy types from the team's loadout when the buy phase ends: eco under 5,000 credits, full buy 20,000+.",
     ]
     for i, n in enumerate(notes):
         d.text((120, 720 + i * 56), "•  " + n, font=font(30), fill=TEXT)
@@ -131,7 +131,7 @@ def built_card() -> Image.Image:
         "Claude Code, an AI coding agent, wrote the Kotlin, the web page and the tests from the hackathon brief and the "
         "data's documentation. It checked each step on the real data.",
         "IntelliJ IDEA is the quality gate: its formatter and inspections run headless on every change.",
-        "A browser test drives the real page on the real data, from opening on Cloud9 to the mouse finding a marker.",
+        "A browser test drives the real page on the real data: 26 checks, from opening on Cloud9 to every tab and filter.",
     ]
     y = 200
     for b in bullets:
@@ -170,9 +170,9 @@ def end_card() -> Image.Image:
     d.text((120, 610), "The match data stays on your machine: Setpiece reads your local clone and serves only on 127.0.0.1.",
            font=font(30), fill=TEXT)
     d.text((120, 660), "Open source (MIT). The license covers the code, not the match data.", font=font(30), fill=DIM)
-    d.text((120, 960), "Match data: GRID esports data from the Cloud9 × JetBrains hackathon starter. "
-                       "VALORANT is a trademark of Riot Games, Inc.", font=font(24), fill=DIM)
-    d.text((120, 996), "Setpiece is not endorsed by Riot Games.", font=font(24), fill=DIM)
+    d.text((120, 924), "Match data: GRID esports data from the Cloud9 × JetBrains hackathon starter.", font=font(24), fill=DIM)
+    d.text((120, 960), "Map callouts, minimaps and agent icons: Riot's game data via valorant-api.com.", font=font(24), fill=DIM)
+    d.text((120, 996), "VALORANT is a trademark of Riot Games, Inc. Setpiece is not endorsed by Riot Games.", font=font(24), fill=DIM)
     return img
 
 
@@ -180,7 +180,7 @@ def end_card() -> Image.Image:
 def caption_layer(text: str) -> tuple[Image.Image, tuple[int, int]]:
     probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     f = font(34)
-    lines = wrap(probe, text, f, 1080)
+    lines = wrap(probe, text, f, 1000)
     w = int(max(probe.textlength(l, font=f) for l in lines)) + 80
     h = 30 + 48 * len(lines)
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -188,8 +188,8 @@ def caption_layer(text: str) -> tuple[Image.Image, tuple[int, int]]:
     d.rounded_rectangle((0, 0, w - 1, h - 1), 16, fill=(6, 9, 15, 232), outline=(94, 200, 242, 150), width=2)
     for i, l in enumerate(lines):
         d.text((40, 14 + i * 48), l, font=f, fill=TEXT)
-    # Over the map column (x 270-1465), so the side panels the mouse is pointing at stay visible.
-    return layer, (867 - w // 2, H - h - 60)
+    # Over the map column (x 250-1380), so the side panels the mouse is pointing at stay visible.
+    return layer, (815 - w // 2, H - h - 60)
 
 
 def overlay_layer(text: str) -> tuple[Image.Image, tuple[int, int]]:
@@ -197,7 +197,7 @@ def overlay_layer(text: str) -> tuple[Image.Image, tuple[int, int]]:
     lines: list[str] = []
     for l in text.splitlines():
         lines += textwrap.wrap(l, 96, subsequent_indent="    ") or [""]
-    lines = lines[:24]
+    lines = lines[:26]
     w, h = 1240, 110 + 29 * len(lines)
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)

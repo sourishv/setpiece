@@ -79,53 +79,75 @@ try {
 
   // --- Cloud9, the default opponent
   let sc = await scout();
-  caption(`Setpiece opens on an opponent's most-played map: here Cloud9 on ${sc.map[0].toUpperCase() + sc.map.slice(1)}, ` +
-    `${sc.games.length} maps and ${sc.rounds} attack rounds from the GRID match data.`);
-  await move({ x: 900, y: 560 }, 1200);
-  await sleep(3800);
+  caption(`Setpiece opens on an opponent's most-played map, on the official minimap with its callouts: here Cloud9 on ` +
+    `${sc.mapName}, ${sc.games.length} maps and ${sc.rounds} attack rounds from the GRID match data.`);
+  await move({ x: 815, y: 560 }, 1200);
+  await sleep(4200);
+
+  caption("The report says it in VALORANT's terms: sites, callouts, agents and ability keys, with the sample size in every line.");
+  await move(await at(sel("#report li.setup")), 900);
+  await sleep(4600);
 
   caption("Repeated utility: every ability they cast, grouped by player, spot and aim. A setup counts if it repeats in 2+ rounds.");
-  await move(await at(sel("#setups tbody tr[data-id]")), 900);
-  await sleep(1400);
+  await click(await at(sel('#tabs [data-tab="utility"]')), 800);
+  await move(await at(sel("#setups tbody tr[data-id]")), 700);
+  await sleep(1500);
   await move(await at(`document.querySelectorAll("#setups tbody tr[data-id]")[1]`), 400);
   await sleep(1400);
   await move(await at(`document.querySelectorAll("#setups tbody tr[data-id]")[2]`), 400);
-  await sleep(1300);
+  await sleep(1400);
 
-  caption("Each finding is a sentence a coach can read out. Hover it to see it on the map.");
-  await move(await at(sel("#report li.setup")), 700);
-  await sleep(3800);
+  caption("Hover a marker for who, which ability, from and toward which callout, and how often.");
+  await move(await b.evaluate("setpiece.marker(1)"), 1000);
+  await sleep(4000);
 
-  caption("Hover a marker for who, which ability, how often and when.");
-  await move(await b.evaluate("setpiece.marker(2)"), 1000);
-  await sleep(3800);
+  const site = [...sc.sites].sort((a, z) => z.plants - a.plants)[0];
+  caption(`Sites: they plant ${site.label} in ${site.share}% of their plants and win ${site.wonAfter} of ${site.plants}. ` +
+    `After planting, they hold from ${site.holds.slice(0, 2).map(h => h.name).join(" and ")}.`);
+  await move(await b.evaluate(`setpiece.marker(${site.id}, "site")`), 1000);
+  await sleep(4600);
+
+  caption("Players: agents and role, K/D, damage per round, headshot share, KAST and opening duels. Hover one to see only their utility.");
+  await click(await at(sel('#tabs [data-tab="players"]')), 900);
+  await move(await at(sel("#players tbody tr[data-p]")), 700);
+  await sleep(2200);
+  await move(await at(`document.querySelectorAll("#players tbody tr[data-p]")[1]`), 400);
+  await sleep(2200);
+
+  caption("Rounds: pistols, win rate by buy type, how rounds are won and lost, the guns they buy and their compositions.");
+  await click(await at(sel('#tabs [data-tab="rounds"]')), 900);
+  await move(await at(sel("#buys tbody tr")), 700);
+  await sleep(2200);
+  await move(await at(sel("#comps li")), 900);
+  await sleep(2400);
 
   caption("Filter by phase. The buy phase shows their default set-up…");
+  await click(await at(sel('#tabs [data-tab="report"]')), 700);
   await click(await at(sel('#phases [data-phase="Buy"]')), 900);
   await until(s => s.phase === "Buy" && !s.busy);
-  await move({ x: 900, y: 520 }, 900);
-  await sleep(2400);
-  caption("…the first 20 seconds, how they take space…");
-  await click(await at(sel('#phases [data-phase="Opening"]')), 800);
-  await until(s => s.phase === "Opening" && !s.busy);
-  await move({ x: 900, y: 520 }, 900);
-  await sleep(2400);
-  caption("…and after the plant: where they stand to hold the spike (green), and which site they plant.");
+  await move({ x: 815, y: 520 }, 900);
+  await sleep(2300);
+  caption("…and after the plant: where they stand to hold the spike (green).");
   await click(await at(sel('#phases [data-phase="PostPlant"]')), 800);
   await until(s => s.phase === "PostPlant" && !s.busy);
-  await move({ x: 900, y: 520 }, 900);
-  await sleep(3600);
+  await move({ x: 815, y: 520 }, 900);
+  await sleep(3000);
 
-  caption("The same for defense, and for every map they have played.");
+  caption("The same for defense, for every map they have played, and for only their most recent maps.");
   await click(await at(sel('#phases [data-phase="All"]')), 800);
   await until(s => s.phase === "All" && !s.busy);
   await click(await at(sel('#sides [data-side="defense"]')), 700);
   await until(s => s.side === "defense" && !s.busy);
+  await sleep(1200);
+  await click(await at(sel('#lasts [data-last="5"]')), 700);
+  await until(s => s.last === 5 && !s.busy);
   await sleep(1500);
-  await click(await at(chip("Haven")), 800);
+  await click(await at(sel('#lasts [data-last="0"]')), 600);
+  await until(s => s.last === 0 && !s.busy);
+  await click(await at(sel('#maps [data-map="haven"]')), 800);
   await until(s => s.map === "haven" && !s.busy);
-  await move({ x: 900, y: 520 }, 900);
-  await sleep(2200);
+  await move({ x: 815, y: 520 }, 900);
+  await sleep(2000);
 
   // --- a second team, read from the data files on camera
   const team = "Team Liquid Visa";
@@ -136,7 +158,7 @@ try {
   await sleep(400);
   await b.page("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
   await b.page("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
-  await move({ x: 880, y: 620 }, 900);
+  await move({ x: 815, y: 620 }, 900);
   await until(s => s.progressShown);
   await sleep(2500);
   marks.push({ t: now(), speed: 6 });   // the rest of the reading plays faster in the video, with a label saying so
@@ -144,30 +166,32 @@ try {
   marks.push({ t: now() - 0.6, speed: 1 });
   await sleep(1500);
 
-  await click(await at(chip("Split")), 900);
+  await click(await at(sel('#maps [data-map="split"]')), 900);
   await until(s => s.map === "split" && !s.busy);
   await click(await at(sel('#sides [data-side="defense"]')), 700);
   await until(s => s.side === "defense" && !s.busy);
+  await click(await at(sel('#tabs [data-tab="operator"]')), 800);
   sc = await scout();
   const o = sc.operator[0], sp = sc.opSpots[0];
-  caption(`${team} on Split defense. The Operator profile: ${o.player} has it in ${o.rounds} of ${o.ofRounds} defense rounds, ` +
-    `with ${o.kills} kills. ${Math.round(100 * o.killTimes.filter(t => t < 20000).length / o.killTimes.length)}% of those kills ` +
-    `come in the first 20 s of the round.`);
+  caption(`${team} on Split defense. ${o.player} has the Operator in ${o.rounds} of ${o.ofRounds} rounds, with ${o.kills} ` +
+    `kills; ${Math.round(100 * o.killTimes.filter(t => t < 20000).length / o.killTimes.length)}% of them in the first 20 s.`);
   await move(await at(sel("#ops tbody tr[data-p]")), 900);
-  await sleep(4600);
+  await sleep(4400);
 
-  caption(`Each line runs from the Operator to its victim. Red crosses: where ${o.player} died holding it, ${o.diedHolding} times.`);
+  caption(`Each line runs from the Operator to its victim. Spot O1 is ${sp.at}, mostly onto ${sp.victimsAt}. ` +
+    `Red crosses: where ${o.player} died holding it, ${o.diedHolding} times.`);
   await move(await b.evaluate(`setpiece.marker(${sp.id}, "spot")`), 1000);
-  await sleep(4600);
+  await sleep(4800);
 
   caption("Turn layers off to read one thing at a time.");
   await click(await at(`${sel('[data-layer="utility"]')}.parentElement`), 900);
-  await sleep(1200);
+  await sleep(900);
   await click(await at(`${sel('[data-layer="plants"]')}.parentElement`), 500);
-  await move({ x: 900, y: 520 }, 900);
-  await sleep(2400);
+  await move({ x: 815, y: 520 }, 900);
+  await sleep(2200);
   await click(await at(`${sel('[data-layer="utility"]')}.parentElement`), 700);
   await click(await at(`${sel('[data-layer="plants"]')}.parentElement`), 400);
+  await click(await at(sel('#tabs [data-tab="report"]')), 700);
 
   caption("Copy the whole report as text, for the team's prep doc or chat.");
   await click(await at(sel("#copy")), 900);

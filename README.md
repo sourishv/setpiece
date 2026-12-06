@@ -2,6 +2,10 @@
 
 **Scout a VALORANT opponent from real pro matches: their utility setups, Operator habits, sites, economy and players.**
 
+**Demo video (2:27):** https://youtu.be/Q7mGpVLcoUg (also in this repository: [docs/media/setpiece-demo.mp4](docs/media/setpiece-demo.mp4))
+
+![Cloud9 on Lotus attack: the scouting report beside the official minimap, with utility setups, sites and callouts](docs/media/report.png)
+
 Setpiece is an entry in Category 1 (VALORANT tactical scouting) of the Cloud9 x JetBrains "Sky's The Limit" hackathon.
 It reads the GRID match data from the hackathon's data repository on your own machine and turns an opponent's past
 maps into a scouting sheet on the official minimap, in VALORANT's own terms: A/B/C sites, callouts, agents, abilities
@@ -25,6 +29,17 @@ and their keys, guns and buy types.
 
 Filter by map, side (attack or defense), the most recent maps (all, last 10, last 5) and phase of the round: set-up
 (buy phase), first 20 s, 20–60 s, after 60 s, after the plant, or the whole round.
+
+### More screenshots
+
+| Utility, named by callout | Players |
+|---|---|
+| ![Repeated utility table with a marker's tooltip](docs/media/utility.png) | ![Player table: agents, K/D, ADR, HS%, KAST, opening duels](docs/media/players.png) |
+| **Rounds: economy, outcomes, sites, guns, compositions** | **Operator: Team Liquid Visa on Split defense** |
+| ![Rounds tab with buy types and how rounds ended](docs/media/rounds.png) | ![Operator spots, kill lines and deaths on Split](docs/media/operator.png) |
+
+The screenshots and video show results computed from the GRID data (allowed by its license); the data itself is never
+in this repository.
 
 ## Download (no build needed)
 
