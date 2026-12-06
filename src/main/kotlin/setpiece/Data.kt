@@ -61,7 +61,8 @@ class Data(
         val cached = File(cacheDir, "$sid.json")
         val src = File(dir, "val/events_${sid}_grid.jsonl.zst")
         if (cached.exists() && cached.lastModified() >= src.lastModified()) {
-            runCatching { return json.decodeFromString(SeriesRec.serializer(), cached.readText()) }
+            runCatching { json.decodeFromString(SeriesRec.serializer(), cached.readText()) }.getOrNull()
+                ?.takeIf { it.v == RECORD_VERSION }?.let { return it }
         }
         val rec = Extract.series(dir, sid)
         cacheDir.mkdirs()
@@ -71,7 +72,15 @@ class Data(
         return rec
     }
 
-    fun isCached(sid: String) = File(cacheDir, "$sid.json").exists()
+    /** Whether a series is in the cache from this version (an older cache file is read again from the data). */
+    fun isCached(sid: String): Boolean {
+        val f = File(cacheDir, "$sid.json")
+        if (!f.exists()) return false
+        // The version field is written last; read only the end of the file instead of parsing it all.
+        val tail =
+            f.inputStream().use { s -> s.skip(maxOf(0, f.length() - 32)); s.readBytes() }.toString(Charsets.UTF_8)
+        return tail.contains("\"v\":$RECORD_VERSION}")
+    }
 
     /** Loads many series in parallel; [progress] gets (done, total). */
     fun load(ids: List<String>, progress: (Int, Int) -> Unit = { _, _ -> }): List<SeriesRec> {

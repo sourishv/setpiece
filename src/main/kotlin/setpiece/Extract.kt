@@ -18,18 +18,27 @@ object Extract {
         val kills = ArrayList<Kill>()
         var plant: Plant? = null
         val operators = ArrayList<String>()
+        var win: String? = null
+        var buys: List<Buy> = emptyList()
+        val hits = LinkedHashMap<String, IntArray>()   // player -> damage, head, body, leg hits
+        var defuse: Defuse? = null
         fun t(at: Long) = (at - (liveAt ?: (startedAt + 30_000))).toInt()
-        fun build() = RoundRec(n, attackers, winner, casts.toList(), kills.toList(), plant, operators.toList())
+        fun build() = RoundRec(
+            n, attackers, winner, casts.toList(), kills.toList(), plant, operators.toList(), win, buys,
+            hits.map { (p, h) -> Hits(p, h[0], h[1], h[2], h[3]) }, defuse,
+        )
     }
 
-    private class GameBuild(val id: String, val map: String, val bounds: List<Double>, val startedAt: String) {
+    private class GameBuild(
+        val id: String, val map: String, val bounds: List<Double>, val startedAt: String, val patch: String?,
+    ) {
         val teams = LinkedHashMap<String, String>()
         val players = LinkedHashMap<String, PlayerRec>()
         val rounds = LinkedHashMap<Int, RoundBuild>()
         var winner: String? = null
         fun build() = GameRec(
             id, map, bounds, startedAt, teams.map { TeamRec(it.key, it.value) }, players.values.toList(),
-            rounds.values.map { it.build() }, winner,
+            rounds.values.map { it.build() }, winner, patch,
         )
     }
 
@@ -132,6 +141,7 @@ object Extract {
                                     max?.get("y").num() ?: 0.0
                                 ),
                                 st["startedAt"].str() ?: env["occurredAt"].str()!!,
+                                st["titleVersion"].obj()?.get("name").str(),
                             )
                         }
                         cur = g
@@ -157,11 +167,22 @@ object Extract {
                         val r = round ?: continue
                         r.liveAt = at
                         val game = gameFrom(o["seriesState"].obj()) ?: continue
+                        val buys = ArrayList<Buy>()
                         for ((_, p) in playersOf(game)) {
+                            val pid = p["id"].str() ?: continue
                             val items = p["inventory"].obj()?.get("items").arr().orEmpty()
-                            if (items.any { it.obj()?.get("id").str() == "operator" }) p["id"].str()
-                                ?.let { r.operators.add(it) }
+                                .mapNotNull { it.obj()?.get("id").str() }
+                            if ("operator" in items) r.operators.add(pid)
+                            val gun = items.mapNotNull { Reference.instance.weapon(it)?.let { w -> it to w } }
+                                .filter { it.second.cls != "Melee" }.maxByOrNull { it.second.cost }?.first
+                            buys.add(
+                                Buy(
+                                    pid, p["loadoutValue"].num()?.toInt() ?: 0, p["money"].num()?.toInt() ?: 0, gun,
+                                    p["currentArmor"].num()?.toInt() ?: 0,
+                                ),
+                            )
                         }
+                        r.buys = buys
                     }
 
                     "player-used-ability" -> {
@@ -185,12 +206,40 @@ object Extract {
                         val weapon = delta?.get("game").obj()?.get("weaponKills").obj()?.keys?.firstOrNull()
                             ?: delta?.get("round").obj()?.get("weaponKills").obj()?.keys?.firstOrNull() ?: "unknown"
                         val first = delta?.get("round").obj()?.get("firstKill")?.jsonPrimitive?.booleanOrNull == true
+                        val assists = delta?.get("round").obj()?.get("killAssistsReceivedFromPlayer").arr().orEmpty()
+                            .mapNotNull { it.obj()?.get("playerId").str() }
                         r.kills.add(
                             Kill(
                                 r.t(at), actor["id"].str()!!, kp.first, kp.second, target["id"].str()!!,
-                                vp.first, vp.second, weapon, first,
+                                vp.first, vp.second, weapon, first, assists,
                             ),
                         )
+                    }
+
+                    "player-damaged-player" -> {
+                        val r = round ?: continue
+                        val pid = actor["id"].str() ?: continue
+                        val targets = actor["stateDelta"].obj()?.get("round").obj()?.get("damageDealtTargets").arr()
+                        for (t in targets.orEmpty()) {
+                            val to = t.obj() ?: continue
+                            val enemy = to["damageTypes"].arr().orEmpty().map { it.obj() }
+                                .firstOrNull { it?.get("type").str() == "enemyDamage" } ?: continue
+                            val h = r.hits.getOrPut(pid) { IntArray(4) }
+                            h[0] += enemy["damageAmount"].num()?.toInt() ?: 0
+                            val n = enemy["occurrenceCount"].num()?.toInt() ?: 1
+                            when (to["target"].obj()?.get("name").str()) {
+                                "head" -> h[1] += n
+                                "body" -> h[2] += n
+                                "leg" -> h[3] += n
+                            }
+                        }
+                    }
+
+                    "player-completed-defuseBomb" -> {
+                        val r = round ?: continue
+                        val pid = actor["id"].str() ?: continue
+                        val p = actor["state"].obj()?.get("game").obj()?.pos() ?: continue
+                        r.defuse = Defuse(r.t(at), pid, p.first, p.second)
                     }
 
                     "player-completed-plantBomb" -> {
@@ -208,12 +257,16 @@ object Extract {
                         r.plant = Plant(r.t(at), pid, p.first, p.second, alive)
                     }
 
-                    "team-won-round" -> round?.winner = actor["id"].str()
+                    "team-won-round" -> round?.let { r ->
+                        r.winner = actor["id"].str()
+                        r.win = actor["stateDelta"].obj()?.get("round").obj()?.get("winType").str()
+                    }
+
                     "team-won-game" -> cur?.winner = actor["id"].str()
                 }
             }
         }
         val kept = games.values.filter { it.id !in rolledBack && it.rounds.isNotEmpty() }.map { it.build() }
-        return SeriesRec(sid, kept)
+        return SeriesRec(sid, kept, RECORD_VERSION)
     }
 }

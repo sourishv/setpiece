@@ -68,8 +68,9 @@ class Server(private val data: Data, private val port: Int) {
                     val map = q["map"] ?: analysis.mapsOf(team).firstOrNull()?.map ?: error("no maps for team $team")
                     val phase = runCatching { Phase.valueOf(q["phase"] ?: "All") }.getOrDefault(Phase.All)
                     val attack = q["side"] != "defense"
-                    send(ex, view(team, map, attack, phase))
-                    prefetch(team, map)
+                    val last = q["last"]?.toIntOrNull()?.coerceAtLeast(0) ?: 0
+                    send(ex, view(team, map, attack, phase, last))
+                    prefetch(team, map, last)
                 }
 
                 path.startsWith("/api/") -> send(ex, "{\"error\":\"unknown\"}", 404)
@@ -80,23 +81,24 @@ class Server(private val data: Data, private val port: Int) {
         }
     }
 
-    private fun view(team: String, map: String, attack: Boolean, phase: Phase): String {
+    private fun view(team: String, map: String, attack: Boolean, phase: Phase, last: Int): String {
         val a = analysis   // the key names this analysis, so a view finished after a newer team loads is never served
-        return views.getOrPut("${System.identityHashCode(a)}|$team|$map|$attack|$phase") {
-            json.encodeToString(Scout.serializer(), a.scout(team, map, attack, phase))
+        return views.getOrPut("${System.identityHashCode(a)}|$team|$map|$attack|$phase|$last") {
+            json.encodeToString(Scout.serializer(), a.scout(team, map, attack, phase, last))
         }
     }
 
     /** Works out the other sides and phases of a map in the background, so the next click is answered at once. */
-    private fun prefetch(team: String, map: String) {
-        if (!prefetched.add("$team|$map")) return
+    private fun prefetch(team: String, map: String, last: Int) {
+        if (!prefetched.add("$team|$map|$last")) return
         prefetcher.submit {
             for (attack in listOf(true, false)) for (phase in Phase.entries) runCatching {
                 view(
                     team,
                     map,
                     attack,
-                    phase
+                    phase,
+                    last
                 )
             }
         }

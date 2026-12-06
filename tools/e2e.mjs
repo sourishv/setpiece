@@ -54,6 +54,9 @@ try {
   await clickAndWait('#sides [data-side="defense"]', s => s.side === "defense" && s.rounds > 0, "defense side");
   await clickAndWait('#phases [data-phase="Buy"]', s => s.phase === "Buy" && s.rounds > 0, "set-up phase");
   await clickAndWait('#phases [data-phase="All"]', s => s.phase === "All", "back to the whole round");
+  const allGames = (await state()).games;
+  s = await clickAndWait('#lasts [data-last="5"]', s => s.last === 5 && s.games === Math.min(5, allGames), "only the last 5 maps");
+  await clickAndWait('#lasts [data-last="0"]', s => s.last === 0 && s.games === allGames, "all maps again");
   const before = (await state()).map;
   s = await clickAndWait("#maps button:not(.on)", s => s.map !== before && s.rounds > 0, "another map");
   await sleep(300);
@@ -69,7 +72,42 @@ try {
   await b.shot(`${SHOTS}/e2e_03_hover.png`);
   await b.page("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5, pointerType: "mouse" });
 
-  // 5. Switching to a team that has not been read yet shows the progress panel, then its view.
+  // 5. VALORANT context: lettered sites and callout names, from the reference data.
+  const sc = JSON.parse(await b.evaluate("setpiece.scout()"));
+  const letters = sc.sites.map(x => x.letter).join("");
+  check(/^ABC?$/.test(letters) && sc.sites.every(x => x.label === x.letter + " Site"), "sites are named A, B (and C)", `${sc.mapName}: ${sc.sites.map(x => x.label).join(", ")}`);
+  const named = sc.setups.filter(u => u.from).length;
+  check(named === sc.setups.length && sc.report.some(f => / from [ABC]? ?\w+/.test(f.text)), "every setup is named by its callout", `${named}/${sc.setups.length}, e.g. ${sc.setups[0]?.player} ${sc.setups[0]?.ability} from ${sc.setups[0]?.from}`);
+  check(sc.players.length >= 5 && sc.players.every(p => p.role && p.agents.length), "players carry agents, roles and stats", sc.players.map(p => `${p.player} ${p.role}`).join(", "));
+  check(sc.buys.some(x => x.kind === "Pistol") && sc.wonBy.length > 0 && sc.comps.length > 0, "economy, round outcomes and compositions", sc.buys.map(x => `${x.kind} ${x.won}/${x.rounds}`).join(", "));
+
+  // 6. Every tab shows its table; hovering a player shows only that player's markers.
+  for (const [tab, sel] of [["utility", "#setups tbody tr[data-id]"], ["operator", "#ops tbody tr"], ["players", "#players tbody tr[data-p]"], ["rounds", "#buys tbody tr"]]) {
+    await b.evaluate(`setpiece.showTab(${JSON.stringify(tab)})`);
+    const rows = await b.evaluate(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(r => r.offsetParent).length`);
+    check(rows > 0, `${tab} tab shows its table`, `${rows} rows`);
+    if (tab === "players") {
+      const row = await b.evaluate(`(() => { const r = document.querySelector("#players tbody tr[data-p]").getBoundingClientRect(); return { x: r.left + 40, y: r.top + r.height / 2 }; })()`);
+      await b.page("Input.dispatchMouseEvent", { type: "mouseMoved", x: row.x, y: row.y, pointerType: "mouse" });
+      s = await until(s => typeof s.highlight === "string");
+      check(s.highlight === sc.players[0].player, "hovering a player highlights them on the map", s.highlight);
+      await b.shot(`${SHOTS}/e2e_06_player.png`);
+      await b.page("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5, pointerType: "mouse" });
+    }
+    if (tab === "rounds") await b.shot(`${SHOTS}/e2e_07_rounds.png`);
+  }
+  await b.evaluate("setpiece.showTab('report')");
+
+  // 7. Without the game art the page still works: its own outline instead of the minimap, names instead of icons.
+  await b.evaluate(`(() => { const c = document.getElementById("art"); c.checked = false; c.dispatchEvent(new Event("change")); })()`);
+  await sleep(300);
+  const icons = await b.evaluate(`document.querySelectorAll("img.ag").length`);
+  s = await state();
+  check(!s.art && icons === 0, "with the art off, the outline and agent names stand in", `${icons} icons shown`);
+  await b.shot(`${SHOTS}/e2e_08_no_art.png`);
+  await b.evaluate(`(() => { const c = document.getElementById("art"); c.checked = true; c.dispatchEvent(new Event("change")); })()`);
+
+  // 8. Switching to a team that has not been read yet shows the progress panel, then its view.
   const teams = await (await fetch(BASE + "api/teams")).json();
   const fresh = teams.filter(t => t.cached === 0 && t.series >= 2).sort((a, b) => a.series - b.series)[0]
     ?? teams.find(t => t.id !== "79");

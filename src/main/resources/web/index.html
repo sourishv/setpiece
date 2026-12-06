@@ -10,7 +10,7 @@
 <header>
     <div class="brand">
         <span class="mark">SETPIECE</span>
-        <span class="tag">Scout an opponent's utility setups and Operator habits from real pro matches</span>
+        <span class="tag">VALORANT opponent scouting from real pro matches</span>
     </div>
     <div class="pick">
         <label for="team">Opponent</label>
@@ -34,7 +34,15 @@
             </div>
         </section>
         <section>
-            <h2>When</h2>
+            <h2>Maps</h2>
+            <div id="lasts" class="seg">
+                <button data-last="0" class="on">All</button>
+                <button data-last="10">Last 10</button>
+                <button data-last="5">Last 5</button>
+            </div>
+        </section>
+        <section>
+            <h2>When in the round</h2>
             <div id="phases" class="seg col">
                 <button data-phase="Buy">Set-up (buy phase)</button>
                 <button data-phase="Opening">First 20 s</button>
@@ -48,18 +56,23 @@
             <h2>Show</h2>
             <label class="tick"><input type="checkbox" data-layer="utility" checked> Utility setups</label>
             <label class="tick"><input type="checkbox" data-layer="operator" checked> Operator</label>
-            <label class="tick"><input type="checkbox" data-layer="plants" checked> Plants and post-plant</label>
+            <label class="tick"><input type="checkbox" data-layer="plants" checked> Sites and post-plant</label>
+            <label class="tick"><input type="checkbox" data-layer="callouts" checked> Callout names</label>
+            <label class="tick"><input type="checkbox" id="art" checked> Minimap and agent art</label>
         </section>
         <section class="grow">
-            <h2>Matches on this map <span id="nmatches" class="dim"></span></h2>
+            <h2>Maps played <span id="nmatches" class="dim"></span></h2>
             <ol id="matches" class="matches"></ol>
         </section>
     </aside>
 
     <section class="centre">
         <div class="maphead">
-            <h1 id="title">Pick an opponent</h1>
-            <div id="record" class="record"></div>
+            <div>
+                <h1 id="title">Pick an opponent</h1>
+                <div id="sub" class="sub"></div>
+            </div>
+            <div id="stats" class="stats"></div>
         </div>
         <div class="mapwrap" id="mapwrap">
             <div class="stack" id="stack">
@@ -69,15 +82,13 @@
             <div id="tip" class="tip" hidden></div>
             <div id="empty" class="empty">
                 <p><b>Setpiece</b> reads the GRID match data from your local clone and turns an opponent's past maps
-                    into a
-                    scouting sheet: where their utility goes, who holds the Operator and where, and where they plant.
-                </p>
+                    into a scouting sheet: where their utility goes, who holds the Operator and where, how they buy,
+                    which site they hit and how they hold it after the plant.</p>
                 <div id="progress" hidden>
                     <p id="ptext">Reading matches…</p>
                     <div class="bar"><i id="pbar"></i></div>
                     <p class="dim note">The first time a team is opened, its matches are read from the compressed data
-                        files.
-                        After that it opens instantly.</p>
+                        files. After that it opens instantly.</p>
                 </div>
                 <div id="quick" hidden>
                     <p>Pick an opponent, or type any team name above:</p>
@@ -86,39 +97,47 @@
             </div>
         </div>
         <div class="legend">
-            <span><i class="dot util"></i>Utility, coloured by player: where it was cast from, arrow = aim</span>
-            <span><i class="dot op"></i>Operator kill (line to the victim)</span>
+            <span><i class="dot util"></i>Utility, coloured by player (arrow = aim)</span>
+            <span><i class="dia"></i>Operator spot, lines to its victims</span>
             <span><i class="x"></i>Died holding the Operator</span>
-            <span><i class="dot site"></i>Plant site</span>
-            <span><i class="dot post"></i>Post-plant position</span>
+            <span><i class="dot site"></i>Bomb site</span>
+            <span><i class="dot post"></i>Where they stand after planting</span>
         </div>
     </section>
 
     <aside class="right">
-        <section>
+        <nav id="tabs" class="tabs">
+            <button data-tab="report" class="on">Report</button>
+            <button data-tab="utility">Utility</button>
+            <button data-tab="operator">Operator</button>
+            <button data-tab="players">Players</button>
+            <button data-tab="rounds">Rounds</button>
+        </nav>
+        <div class="pane" data-pane="report">
             <div class="rowhead">
                 <h2>Scouting report</h2>
                 <button id="copy" class="small" disabled>Copy as text</button>
             </div>
             <ul id="report" class="report"></ul>
-        </section>
-        <section>
-            <h2>Repeated utility <span class="dim">(2+ rounds)</span></h2>
+        </div>
+        <div class="pane" data-pane="utility" hidden>
+            <h2>Repeated utility <span class="dim">(same player, ability, spot and aim in 2+ rounds)</span></h2>
             <table id="setups" class="table">
                 <thead>
                 <tr>
                     <th>#</th>
                     <th>Player</th>
                     <th>Ability</th>
+                    <th>From → toward</th>
                     <th>Rounds</th>
                     <th>When</th>
                 </tr>
                 </thead>
                 <tbody></tbody>
             </table>
-        </section>
-        <section>
-            <h2>Operator</h2>
+        </div>
+        <div class="pane" data-pane="operator" hidden>
+            <h2>Who has the Operator</h2>
             <table id="ops" class="table">
                 <thead>
                 <tr>
@@ -131,15 +150,61 @@
                 </thead>
                 <tbody></tbody>
             </table>
-        </section>
+            <h2 class="gap">Where it gets kills</h2>
+            <table id="spots" class="table">
+                <thead>
+                <tr>
+                    <th>Spot</th>
+                    <th>From</th>
+                    <th>Kills</th>
+                    <th>Opening</th>
+                    <th>First 20 s</th>
+                    <th>Victims at</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="pane" data-pane="players" hidden>
+            <h2>Players on this map and side</h2>
+            <table id="players" class="table">
+                <thead>
+                <tr>
+                    <th>Player</th>
+                    <th title="Kills / deaths">K/D</th>
+                    <th title="Average damage per round">ADR</th>
+                    <th title="Share of hits on the head">HS</th>
+                    <th title="Rounds with a kill, assist, survival or trade">KAST</th>
+                    <th title="First kills – first deaths">FK–FD</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <p class="dim note">Hover a player to see only their utility and Operator on the map.</p>
+        </div>
+        <div class="pane" data-pane="rounds" hidden>
+            <h2>Economy <span class="dim">(team loadout when the buy phase ends)</span></h2>
+            <table id="buys" class="table plain">
+                <tbody></tbody>
+            </table>
+            <h2 class="gap">How rounds ended</h2>
+            <div id="outcomes" class="outcomes"></div>
+            <h2 class="gap" id="sitehead">Sites</h2>
+            <table id="sites" class="table plain">
+                <tbody></tbody>
+            </table>
+            <h2 class="gap">Guns bought <span class="dim">(rifles and snipers)</span></h2>
+            <div id="rifles" class="outcomes"></div>
+            <h2 class="gap">Compositions</h2>
+            <ul id="comps" class="comps"></ul>
+        </div>
     </aside>
 </main>
 
 <footer>
-    Match data: GRID esports data from the Cloud9 x JetBrains "Sky's The Limit" hackathon starter, read from your local
-    clone and never uploaded. The map outlines are drawn from where players stood. VALORANT is a trademark of Riot
-    Games,
-    Inc. This project is not endorsed by Riot Games.
+    <span>Match data: GRID esports data from the Cloud9 x JetBrains "Sky's The Limit" hackathon starter, read from your
+    local clone and never uploaded. Map callouts, minimaps and agent icons: Riot's game data via valorant-api.com.</span>
+    <span>VALORANT is a trademark of Riot Games, Inc. This project is not endorsed by Riot Games.</span>
 </footer>
 <script src="app.js"></script>
 </body>

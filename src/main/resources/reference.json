@@ -1,0 +1,2491 @@
+{
+  "source": "valorant-api.com (Riot game data)",
+  "built": "2026-12-06",
+  "maps": {
+    "ascent": {
+      "name": "Ascent",
+      "minimap": "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/displayicon.png",
+      "xMul": 0.00007,
+      "yMul": -0.00007,
+      "xAdd": 0.813895,
+      "yAdd": 0.573242,
+      "callouts": [
+        {
+          "n": "A Tree",
+          "x": 3981,
+          "y": -5939
+        },
+        {
+          "n": "A Lobby",
+          "x": 4489,
+          "y": -3014
+        },
+        {
+          "n": "A Main",
+          "x": 5322,
+          "y": -4710
+        },
+        {
+          "n": "A Window",
+          "x": 4023,
+          "y": -8181
+        },
+        {
+          "n": "A Site",
+          "x": 6154,
+          "y": -6626
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": 60,
+          "y": 50
+        },
+        {
+          "n": "B Lobby",
+          "x": -1491,
+          "y": -1390
+        },
+        {
+          "n": "B Main",
+          "x": -1984,
+          "y": -5841
+        },
+        {
+          "n": "B Boat House",
+          "x": -4485,
+          "y": -7763
+        },
+        {
+          "n": "Mid Bottom",
+          "x": 1122,
+          "y": -5952
+        },
+        {
+          "n": "B Site",
+          "x": -2344,
+          "y": -7549
+        },
+        {
+          "n": "Mid Catwalk",
+          "x": 2316,
+          "y": -4127
+        },
+        {
+          "n": "Mid Cubby",
+          "x": 3387,
+          "y": -5130
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 1995,
+          "y": -9745
+        },
+        {
+          "n": "A Garden",
+          "x": 3774,
+          "y": -7551
+        },
+        {
+          "n": "Mid Market",
+          "x": 1089,
+          "y": -7363
+        },
+        {
+          "n": "Mid Courtyard",
+          "x": 1223,
+          "y": -4587
+        },
+        {
+          "n": "Mid Link",
+          "x": -632,
+          "y": -4280
+        },
+        {
+          "n": "Mid Pizza",
+          "x": 1802,
+          "y": -7262
+        },
+        {
+          "n": "A Rafters",
+          "x": 6130,
+          "y": -8210
+        },
+        {
+          "n": "Mid Top",
+          "x": 2754,
+          "y": -2130
+        },
+        {
+          "n": "A Wine",
+          "x": 7359,
+          "y": -4689
+        }
+      ]
+    },
+    "split": {
+      "name": "Split",
+      "minimap": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/displayicon.png",
+      "xMul": 0.000078,
+      "yMul": -0.000078,
+      "xAdd": 0.842188,
+      "yAdd": 0.697578,
+      "callouts": [
+        {
+          "n": "A Back",
+          "x": 7345,
+          "y": -7858
+        },
+        {
+          "n": "A Lobby",
+          "x": 6814,
+          "y": -2458
+        },
+        {
+          "n": "A Main",
+          "x": 6280,
+          "y": -4493
+        },
+        {
+          "n": "A Rafters",
+          "x": 5435,
+          "y": -6258
+        },
+        {
+          "n": "A Ramps",
+          "x": 4330,
+          "y": -4750
+        },
+        {
+          "n": "A Screens",
+          "x": 5649,
+          "y": -8869
+        },
+        {
+          "n": "A Sewer",
+          "x": 4863,
+          "y": -2367
+        },
+        {
+          "n": "A Site",
+          "x": 6589,
+          "y": -6761
+        },
+        {
+          "n": "A Tower",
+          "x": 4637,
+          "y": -6748
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": 1902,
+          "y": 60
+        },
+        {
+          "n": "B Alley",
+          "x": -1158,
+          "y": -8066
+        },
+        {
+          "n": "B Back",
+          "x": -3107,
+          "y": -7417
+        },
+        {
+          "n": "B Link",
+          "x": -28,
+          "y": -2370
+        },
+        {
+          "n": "B Garage",
+          "x": -2191,
+          "y": -3848
+        },
+        {
+          "n": "B Rafters",
+          "x": -637,
+          "y": -6071
+        },
+        {
+          "n": "B Site",
+          "x": -2167,
+          "y": -6265
+        },
+        {
+          "n": "B Stairs",
+          "x": 1061,
+          "y": -6761
+        },
+        {
+          "n": "B Tower",
+          "x": 169,
+          "y": -5290
+        },
+        {
+          "n": "B Lobby",
+          "x": -1272,
+          "y": -1984
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 2142,
+          "y": -8965
+        },
+        {
+          "n": "Mid Bottom",
+          "x": 1923,
+          "y": -2899
+        },
+        {
+          "n": "Mid Mail",
+          "x": 1155,
+          "y": -4809
+        },
+        {
+          "n": "Mid Top",
+          "x": 2022,
+          "y": -4597
+        },
+        {
+          "n": "Mid Vent",
+          "x": 3155,
+          "y": -5339
+        }
+      ]
+    },
+    "fracture": {
+      "name": "Fracture",
+      "minimap": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/displayicon.png",
+      "xMul": 0.000078,
+      "yMul": -0.000078,
+      "xAdd": 0.556952,
+      "yAdd": 1.155886,
+      "callouts": [
+        {
+          "n": "Attacker Bridge",
+          "x": 13204,
+          "y": -756
+        },
+        {
+          "n": "B Bench",
+          "x": 11473,
+          "y": -2897
+        },
+        {
+          "n": "B Arcade",
+          "x": 10181,
+          "y": -4179
+        },
+        {
+          "n": "B Tower",
+          "x": 9155,
+          "y": -5601
+        },
+        {
+          "n": "B Site",
+          "x": 8178,
+          "y": -5942
+        },
+        {
+          "n": "B Generator",
+          "x": 8362,
+          "y": -3380
+        },
+        {
+          "n": "B Link",
+          "x": 9198,
+          "y": -2741
+        },
+        {
+          "n": "B Canteen",
+          "x": 7111,
+          "y": -3138
+        },
+        {
+          "n": "A Link",
+          "x": 8578,
+          "y": 1302
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 9156,
+          "y": -677
+        },
+        {
+          "n": "B Main",
+          "x": 5967,
+          "y": -5343
+        },
+        {
+          "n": "B Tree",
+          "x": 4965,
+          "y": -4109
+        },
+        {
+          "n": "B Tunnel",
+          "x": 7402,
+          "y": -4058
+        },
+        {
+          "n": "A Hall",
+          "x": 5064,
+          "y": 2058
+        },
+        {
+          "n": "A Door",
+          "x": 5808,
+          "y": 1940
+        },
+        {
+          "n": "A Rope",
+          "x": 6639,
+          "y": 1053
+        },
+        {
+          "n": "A Main",
+          "x": 5879,
+          "y": 3451
+        },
+        {
+          "n": "A Site",
+          "x": 8126,
+          "y": 3374
+        },
+        {
+          "n": "A Drop",
+          "x": 9307,
+          "y": 2826
+        },
+        {
+          "n": "A Dish",
+          "x": 11297,
+          "y": 1392
+        },
+        {
+          "n": "A Gate",
+          "x": 12962,
+          "y": 1565
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": 4346,
+          "y": -948
+        }
+      ]
+    },
+    "bind": {
+      "name": "Bind",
+      "minimap": "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/displayicon.png",
+      "xMul": 0.000059,
+      "yMul": -0.000059,
+      "xAdd": 0.576941,
+      "yAdd": 0.967566,
+      "callouts": [
+        {
+          "n": "A Exit",
+          "x": 7550,
+          "y": 5874
+        },
+        {
+          "n": "A Link",
+          "x": 6366,
+          "y": -1007
+        },
+        {
+          "n": "A Lobby",
+          "x": 6113,
+          "y": 3159
+        },
+        {
+          "n": "A Short",
+          "x": 7983,
+          "y": 804
+        },
+        {
+          "n": "A Site",
+          "x": 10748,
+          "y": 2664
+        },
+        {
+          "n": "A Teleporter",
+          "x": 9432,
+          "y": 490
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": 162,
+          "y": 78
+        },
+        {
+          "n": "B Exit",
+          "x": 8921,
+          "y": -1763
+        },
+        {
+          "n": "B Hall",
+          "x": 12982,
+          "y": -4942
+        },
+        {
+          "n": "B Link",
+          "x": 6362,
+          "y": -2621
+        },
+        {
+          "n": "B Fountain",
+          "x": 5737,
+          "y": -5390
+        },
+        {
+          "n": "B Long",
+          "x": 7667,
+          "y": -6513
+        },
+        {
+          "n": "B Short",
+          "x": 7424,
+          "y": -3056
+        },
+        {
+          "n": "B Site",
+          "x": 11108,
+          "y": -4831
+        },
+        {
+          "n": "B Teleporter",
+          "x": 9028,
+          "y": -7224
+        },
+        {
+          "n": "B Window",
+          "x": 8827,
+          "y": -4309
+        },
+        {
+          "n": "A Bath",
+          "x": 9107,
+          "y": 4450
+        },
+        {
+          "n": "Attacker Cave",
+          "x": 3920,
+          "y": 257
+        },
+        {
+          "n": "A Cubby",
+          "x": 8605,
+          "y": 175
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 14642,
+          "y": -1018
+        },
+        {
+          "n": "B Elbow",
+          "x": 11213,
+          "y": -7095
+        },
+        {
+          "n": "B Garden",
+          "x": 9144,
+          "y": -5598
+        },
+        {
+          "n": "A Lamps",
+          "x": 10649,
+          "y": 80
+        },
+        {
+          "n": "A Tower",
+          "x": 12873,
+          "y": 2557
+        }
+      ]
+    },
+    "breeze": {
+      "name": "Breeze",
+      "minimap": "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/displayicon.png",
+      "xMul": 0.00007,
+      "yMul": -0.00007,
+      "xAdd": 0.465123,
+      "yAdd": 0.833078,
+      "callouts": [
+        {
+          "n": "Mid Hall",
+          "x": 4257,
+          "y": 2491
+        },
+        {
+          "n": "A Bridge",
+          "x": 8400,
+          "y": 3525
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 8900,
+          "y": 3525
+        },
+        {
+          "n": "Defender Arches",
+          "x": 9400,
+          "y": -1300
+        },
+        {
+          "n": "Mid Wood Doors",
+          "x": 4825,
+          "y": 2550
+        },
+        {
+          "n": "Mid Pillar",
+          "x": 4175,
+          "y": 475
+        },
+        {
+          "n": "Mid Top",
+          "x": 6175,
+          "y": 525
+        },
+        {
+          "n": "Mid Nest",
+          "x": 8650,
+          "y": 275
+        },
+        {
+          "n": "B Window",
+          "x": 2225,
+          "y": -4175
+        },
+        {
+          "n": "B Main",
+          "x": 3550,
+          "y": -4450
+        },
+        {
+          "n": "B Elbow",
+          "x": 4675,
+          "y": -2900
+        },
+        {
+          "n": "B Site",
+          "x": 6450,
+          "y": -5650
+        },
+        {
+          "n": "B Tunnel",
+          "x": 6450,
+          "y": -1450
+        },
+        {
+          "n": "A Ramp",
+          "x": 7300,
+          "y": 2725
+        },
+        {
+          "n": "B Back",
+          "x": 7550,
+          "y": -5675
+        },
+        {
+          "n": "B Wall",
+          "x": 8550,
+          "y": -3000
+        },
+        {
+          "n": "Mid Cannon",
+          "x": 2900,
+          "y": -1850
+        },
+        {
+          "n": "Mid Bottom",
+          "x": 1575,
+          "y": 475
+        },
+        {
+          "n": "A Lobby",
+          "x": -1250,
+          "y": 3400
+        },
+        {
+          "n": "A Shop",
+          "x": 2150,
+          "y": 4250
+        },
+        {
+          "n": "A Site",
+          "x": 4825,
+          "y": 6325
+        },
+        {
+          "n": "A Pyramids",
+          "x": 5200,
+          "y": 5450
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": -575,
+          "y": -450
+        }
+      ]
+    },
+    "abyss": {
+      "name": "Abyss",
+      "minimap": "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/displayicon.png",
+      "xMul": 0.000081,
+      "yMul": -0.000081,
+      "xAdd": 0.5,
+      "yAdd": 0.5,
+      "callouts": [
+        {
+          "n": "A Bridge",
+          "x": 5700,
+          "y": -375
+        },
+        {
+          "n": "A Link",
+          "x": 2800,
+          "y": -2450
+        },
+        {
+          "n": "A Lobby",
+          "x": 3250,
+          "y": 3400
+        },
+        {
+          "n": "A Main",
+          "x": 3800,
+          "y": 1650
+        },
+        {
+          "n": "A Site",
+          "x": 4300,
+          "y": -200
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": 950,
+          "y": 4950
+        },
+        {
+          "n": "A Tower",
+          "x": 3025,
+          "y": -125
+        },
+        {
+          "n": "Mid Bend",
+          "x": -1700,
+          "y": 1075
+        },
+        {
+          "n": "B Link",
+          "x": -2000,
+          "y": -2350
+        },
+        {
+          "n": "B Lobby",
+          "x": -3650,
+          "y": 4025
+        },
+        {
+          "n": "B Main",
+          "x": -4450,
+          "y": 1525
+        },
+        {
+          "n": "B Nest",
+          "x": -4975,
+          "y": 2150
+        },
+        {
+          "n": "Mid Bottom",
+          "x": -400,
+          "y": 575
+        },
+        {
+          "n": "B Site",
+          "x": -4425,
+          "y": -1175
+        },
+        {
+          "n": "Mid Catwalk",
+          "x": 600,
+          "y": 525
+        },
+        {
+          "n": "B Danger",
+          "x": -5850,
+          "y": 700
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 950,
+          "y": -5275
+        },
+        {
+          "n": "Mid Library",
+          "x": -325,
+          "y": -600
+        },
+        {
+          "n": "A Secret",
+          "x": 3775,
+          "y": -3850
+        },
+        {
+          "n": "A Security",
+          "x": 4900,
+          "y": -2975
+        },
+        {
+          "n": "Mid Top",
+          "x": 775,
+          "y": -2375
+        },
+        {
+          "n": "B Tower",
+          "x": -3925,
+          "y": -2500
+        },
+        {
+          "n": "A Vent",
+          "x": 1700,
+          "y": -325
+        }
+      ]
+    },
+    "lotus": {
+      "name": "Lotus",
+      "minimap": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/displayicon.png",
+      "xMul": 0.000072,
+      "yMul": -0.000072,
+      "xAdd": 0.454789,
+      "yAdd": 0.917752,
+      "callouts": [
+        {
+          "n": "A Top",
+          "x": 9260,
+          "y": 5046
+        },
+        {
+          "n": "A Drop",
+          "x": 9516,
+          "y": 6093
+        },
+        {
+          "n": "A Site",
+          "x": 7736,
+          "y": 5557
+        },
+        {
+          "n": "A Hut",
+          "x": 7917,
+          "y": 5557
+        },
+        {
+          "n": "A Tree",
+          "x": 6150,
+          "y": 5557
+        },
+        {
+          "n": "A Door",
+          "x": 5609,
+          "y": 5204
+        },
+        {
+          "n": "A Main",
+          "x": 5288,
+          "y": 4160
+        },
+        {
+          "n": "A Rubble",
+          "x": 4401,
+          "y": 4918
+        },
+        {
+          "n": "A Root",
+          "x": 4401,
+          "y": 3294
+        },
+        {
+          "n": "A Lobby",
+          "x": 2686,
+          "y": 2927
+        },
+        {
+          "n": "C Lobby",
+          "x": 1404,
+          "y": -1577
+        },
+        {
+          "n": "B Pillars",
+          "x": 3565,
+          "y": 668
+        },
+        {
+          "n": "B Main",
+          "x": 4877,
+          "y": -48
+        },
+        {
+          "n": "C Door",
+          "x": 4819,
+          "y": -1753
+        },
+        {
+          "n": "B Site",
+          "x": 6368,
+          "y": 668
+        },
+        {
+          "n": "A Link",
+          "x": 6011,
+          "y": 2088
+        },
+        {
+          "n": "B Upper",
+          "x": 7683,
+          "y": 1517
+        },
+        {
+          "n": "C Waterfall",
+          "x": 6720,
+          "y": -1994
+        },
+        {
+          "n": "C Link",
+          "x": 7504,
+          "y": -1378
+        },
+        {
+          "n": "A Stairs",
+          "x": 8258,
+          "y": 3861
+        },
+        {
+          "n": "C Mound",
+          "x": 3864,
+          "y": -1577
+        },
+        {
+          "n": "C Main",
+          "x": 5311,
+          "y": -3148
+        },
+        {
+          "n": "C Bend",
+          "x": 5658,
+          "y": -5281
+        },
+        {
+          "n": "C Site",
+          "x": 6677,
+          "y": -4266
+        },
+        {
+          "n": "C Hall",
+          "x": 7902,
+          "y": -4266
+        },
+        {
+          "n": "C Gravel",
+          "x": 8937,
+          "y": -1752
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 9687,
+          "y": 1698
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": 1401,
+          "y": 777
+        }
+      ]
+    },
+    "sunset": {
+      "name": "Sunset",
+      "minimap": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/displayicon.png",
+      "xMul": 0.000078,
+      "yMul": -0.000078,
+      "xAdd": 0.5,
+      "yAdd": 0.515625,
+      "callouts": [
+        {
+          "n": "B Boba",
+          "x": 2200,
+          "y": -4800
+        },
+        {
+          "n": "Mid Tiles",
+          "x": -1800,
+          "y": 400
+        },
+        {
+          "n": "B Market",
+          "x": -200,
+          "y": -3400
+        },
+        {
+          "n": "B Site",
+          "x": -600,
+          "y": -5850
+        },
+        {
+          "n": "B Main",
+          "x": -2000,
+          "y": -5650
+        },
+        {
+          "n": "B Lobby",
+          "x": -3400,
+          "y": -2600
+        },
+        {
+          "n": "Mid Bottom",
+          "x": -1800,
+          "y": -2025
+        },
+        {
+          "n": "Mid Courtyard",
+          "x": -600,
+          "y": -1200
+        },
+        {
+          "n": "A Lobby",
+          "x": -1800,
+          "y": 2000
+        },
+        {
+          "n": "A Main",
+          "x": -400,
+          "y": 2200
+        },
+        {
+          "n": "A Link",
+          "x": 2200,
+          "y": 3000
+        },
+        {
+          "n": "A Site",
+          "x": 1000,
+          "y": 3200
+        },
+        {
+          "n": "A Elbow",
+          "x": 200,
+          "y": 4200
+        },
+        {
+          "n": "A Alley",
+          "x": 3400,
+          "y": 3600
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 3805,
+          "y": -1989
+        },
+        {
+          "n": "Mid Top",
+          "x": 2000,
+          "y": -2000
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": -6025,
+          "y": -400
+        }
+      ]
+    },
+    "pearl": {
+      "name": "Pearl",
+      "minimap": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/displayicon.png",
+      "xMul": 0.000078,
+      "yMul": -0.000078,
+      "xAdd": 0.480469,
+      "yAdd": 0.916016,
+      "callouts": [
+        {
+          "n": "B Hall",
+          "x": 7496,
+          "y": -4954
+        },
+        {
+          "n": "Mid Doors",
+          "x": 4701,
+          "y": 597
+        },
+        {
+          "n": "Mid Connector",
+          "x": 6047,
+          "y": 1800
+        },
+        {
+          "n": "Defender Water",
+          "x": 7808,
+          "y": 1800
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 11092,
+          "y": 379
+        },
+        {
+          "n": "A Flowers",
+          "x": 9264,
+          "y": 2507
+        },
+        {
+          "n": "A Secret",
+          "x": 10458,
+          "y": 3832
+        },
+        {
+          "n": "A Dugout",
+          "x": 7661,
+          "y": 5854
+        },
+        {
+          "n": "A Site",
+          "x": 6614,
+          "y": 5570
+        },
+        {
+          "n": "Defender Records",
+          "x": 8973,
+          "y": -1470
+        },
+        {
+          "n": "Mid Top",
+          "x": 2075,
+          "y": 725
+        },
+        {
+          "n": "B Tunnel",
+          "x": 8973,
+          "y": -2155
+        },
+        {
+          "n": "B Tower",
+          "x": 8533,
+          "y": -2851
+        },
+        {
+          "n": "A Main",
+          "x": 6369,
+          "y": 3825
+        },
+        {
+          "n": "A Restaurant",
+          "x": 4430,
+          "y": 2813
+        },
+        {
+          "n": "B Link",
+          "x": 4503,
+          "y": -592
+        },
+        {
+          "n": "A Art",
+          "x": 4562,
+          "y": 3407
+        },
+        {
+          "n": "A Link",
+          "x": 6055,
+          "y": 3783
+        },
+        {
+          "n": "Mid Plaza",
+          "x": 2750,
+          "y": -325
+        },
+        {
+          "n": "Mid Shops",
+          "x": 800,
+          "y": -1450
+        },
+        {
+          "n": "B Club",
+          "x": 800,
+          "y": -1450
+        },
+        {
+          "n": "B Ramp",
+          "x": 1750,
+          "y": -3800
+        },
+        {
+          "n": "B Main",
+          "x": 4050,
+          "y": -4375
+        },
+        {
+          "n": "B Site",
+          "x": 5800,
+          "y": -2850
+        },
+        {
+          "n": "B Screen",
+          "x": 6260,
+          "y": -5001
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": -550,
+          "y": -600
+        }
+      ]
+    },
+    "summit": {
+      "name": "Summit",
+      "minimap": "https://media.valorant-api.com/maps/756da597-416b-c0f2-f47b-afbdf28670bc/displayicon.png",
+      "xMul": 0.000075,
+      "yMul": -0.000075,
+      "xAdd": 0.047401,
+      "yAdd": 0.978891,
+      "callouts": [
+        {
+          "n": "Mid Bottom",
+          "x": 7500,
+          "y": 5825
+        },
+        {
+          "n": "Mid Top",
+          "x": 4025,
+          "y": 6525
+        },
+        {
+          "n": "A Lobby",
+          "x": 3175,
+          "y": 8625
+        },
+        {
+          "n": "A Main",
+          "x": 5500,
+          "y": 8625
+        },
+        {
+          "n": "A Garden",
+          "x": 7675,
+          "y": 9925
+        },
+        {
+          "n": "A Site",
+          "x": 7675,
+          "y": 11600
+        },
+        {
+          "n": "A Art",
+          "x": 9525,
+          "y": 9925
+        },
+        {
+          "n": "A Cave",
+          "x": 9525,
+          "y": 12125
+        },
+        {
+          "n": "A Hall",
+          "x": 9525,
+          "y": 8600
+        },
+        {
+          "n": "A Link",
+          "x": 8250,
+          "y": 8050
+        },
+        {
+          "n": "B Lobby",
+          "x": 5125,
+          "y": 3225
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 12075,
+          "y": 6175
+        },
+        {
+          "n": "Mid Window",
+          "x": 8700,
+          "y": 5825
+        },
+        {
+          "n": "B Gym",
+          "x": 10525,
+          "y": 3100
+        },
+        {
+          "n": "B Trophy",
+          "x": 9075,
+          "y": 3675
+        },
+        {
+          "n": "B Tower",
+          "x": 10175,
+          "y": 1450
+        },
+        {
+          "n": "B Drop",
+          "x": 9850,
+          "y": 75
+        },
+        {
+          "n": "B Site",
+          "x": 8550,
+          "y": 1375
+        },
+        {
+          "n": "B Link",
+          "x": 7500,
+          "y": 3775
+        },
+        {
+          "n": "Mid Fountain",
+          "x": 5675,
+          "y": 6175
+        },
+        {
+          "n": "Mid Bend",
+          "x": 6475,
+          "y": 7850
+        },
+        {
+          "n": "Mid Tiles",
+          "x": 4961,
+          "y": 4234
+        },
+        {
+          "n": "B Main",
+          "x": 6500,
+          "y": 1850
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": 1100,
+          "y": -100
+        }
+      ]
+    },
+    "icebox": {
+      "name": "Icebox",
+      "minimap": "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/displayicon.png",
+      "xMul": 0.000072,
+      "yMul": -0.000072,
+      "xAdd": 0.460214,
+      "yAdd": 0.304687,
+      "callouts": [
+        {
+          "n": "B Garage",
+          "x": -1250,
+          "y": -1425
+        },
+        {
+          "n": "A Belt",
+          "x": -7200,
+          "y": -850
+        },
+        {
+          "n": "A Nest",
+          "x": -6650,
+          "y": 900
+        },
+        {
+          "n": "A Pipes",
+          "x": -6150,
+          "y": 450
+        },
+        {
+          "n": "A Rafters",
+          "x": -6450,
+          "y": 4250
+        },
+        {
+          "n": "A Screen",
+          "x": -5100,
+          "y": 3325
+        },
+        {
+          "n": "A Site",
+          "x": -6400,
+          "y": 3200
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": -3925,
+          "y": -4450
+        },
+        {
+          "n": "B Yellow",
+          "x": 2050,
+          "y": -25
+        },
+        {
+          "n": "B Back",
+          "x": 251,
+          "y": 4269
+        },
+        {
+          "n": "B Cubby",
+          "x": 1050,
+          "y": -975
+        },
+        {
+          "n": "B Green",
+          "x": -450,
+          "y": -700
+        },
+        {
+          "n": "B Hall",
+          "x": 300,
+          "y": 3050
+        },
+        {
+          "n": "B Hut",
+          "x": -1425,
+          "y": 4400
+        },
+        {
+          "n": "B Kitchen",
+          "x": -2221,
+          "y": 3404
+        },
+        {
+          "n": "B Orange",
+          "x": -632,
+          "y": 1700
+        },
+        {
+          "n": "B Site",
+          "x": 1725,
+          "y": 2575
+        },
+        {
+          "n": "B Snowman",
+          "x": 2250,
+          "y": 3960
+        },
+        {
+          "n": "B Snow Pile",
+          "x": -1775,
+          "y": 2500
+        },
+        {
+          "n": "B Tube",
+          "x": -2300,
+          "y": 1275
+        },
+        {
+          "n": "Defender Spawn",
+          "x": -3750,
+          "y": 7075
+        },
+        {
+          "n": "Mid Blue",
+          "x": -2825,
+          "y": 975
+        },
+        {
+          "n": "Mid Boiler",
+          "x": -3375,
+          "y": 2925
+        },
+        {
+          "n": "Mid Pallet",
+          "x": -4450,
+          "y": 1775
+        },
+        {
+          "n": "B Fence",
+          "x": 363,
+          "y": 3595
+        }
+      ]
+    },
+    "corrode": {
+      "name": "Corrode",
+      "minimap": "https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/displayicon.png",
+      "xMul": 0.00007,
+      "yMul": -0.00007,
+      "xAdd": 0.526158,
+      "yAdd": 0.5,
+      "callouts": [
+        {
+          "n": "A Crane",
+          "x": 4236,
+          "y": -4045
+        },
+        {
+          "n": "A Elbow",
+          "x": 5583,
+          "y": -2074
+        },
+        {
+          "n": "A Link",
+          "x": 1783,
+          "y": -1050
+        },
+        {
+          "n": "A Lobby",
+          "x": 4333,
+          "y": 2600
+        },
+        {
+          "n": "A Main",
+          "x": 5933,
+          "y": 1225
+        },
+        {
+          "n": "A Pocket",
+          "x": 5583,
+          "y": -799
+        },
+        {
+          "n": "A Site",
+          "x": 3458,
+          "y": -1825
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": -25,
+          "y": 5675
+        },
+        {
+          "n": "A Yard",
+          "x": 4333,
+          "y": -800
+        },
+        {
+          "n": "B Arch",
+          "x": -3099,
+          "y": -4400
+        },
+        {
+          "n": "B Elbow",
+          "x": -5592,
+          "y": -2925
+        },
+        {
+          "n": "B Link",
+          "x": -1292,
+          "y": -1825
+        },
+        {
+          "n": "B Lobby",
+          "x": -1667,
+          "y": 2775
+        },
+        {
+          "n": "B Main",
+          "x": -2717,
+          "y": 750
+        },
+        {
+          "n": "Mid Bottom",
+          "x": 133,
+          "y": 175
+        },
+        {
+          "n": "B Site",
+          "x": -2717,
+          "y": -1175
+        },
+        {
+          "n": "B Tower",
+          "x": -3517,
+          "y": -2925
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 8,
+          "y": -5750
+        },
+        {
+          "n": "Mid Stairs",
+          "x": 133,
+          "y": -1475
+        },
+        {
+          "n": "Mid Window",
+          "x": 133,
+          "y": -3100
+        },
+        {
+          "n": "Mid Top",
+          "x": 133,
+          "y": -1825
+        }
+      ]
+    },
+    "haven": {
+      "name": "Haven",
+      "minimap": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/displayicon.png",
+      "xMul": 0.000075,
+      "yMul": -0.000075,
+      "xAdd": 1.09345,
+      "yAdd": 0.642728,
+      "callouts": [
+        {
+          "n": "A Garden",
+          "x": 3100,
+          "y": -4684
+        },
+        {
+          "n": "A Link",
+          "x": 4244,
+          "y": -10716
+        },
+        {
+          "n": "A Lobby",
+          "x": 3439,
+          "y": -6260
+        },
+        {
+          "n": "A Long",
+          "x": 6210,
+          "y": -6901
+        },
+        {
+          "n": "A Sewer",
+          "x": 3453,
+          "y": -7916
+        },
+        {
+          "n": "A Site",
+          "x": 6309,
+          "y": -9226
+        },
+        {
+          "n": "Attacker Spawn",
+          "x": 1742,
+          "y": -2643
+        },
+        {
+          "n": "B Back",
+          "x": 1966,
+          "y": -10665
+        },
+        {
+          "n": "B Site",
+          "x": 1885,
+          "y": -9231
+        },
+        {
+          "n": "C Link",
+          "x": -88,
+          "y": -10004
+        },
+        {
+          "n": "C Lobby",
+          "x": -1642,
+          "y": -5720
+        },
+        {
+          "n": "C Long",
+          "x": -3357,
+          "y": -5991
+        },
+        {
+          "n": "C Garage",
+          "x": 180,
+          "y": -8000
+        },
+        {
+          "n": "C Window",
+          "x": -10,
+          "y": -8993
+        },
+        {
+          "n": "C Site",
+          "x": -2378,
+          "y": -9011
+        },
+        {
+          "n": "C Cubby",
+          "x": -2120,
+          "y": -6562
+        },
+        {
+          "n": "Defender Spawn",
+          "x": 2946,
+          "y": -12715
+        },
+        {
+          "n": "Mid Doors",
+          "x": 151,
+          "y": -6263
+        },
+        {
+          "n": "Mid Courtyard",
+          "x": 1822,
+          "y": -6713
+        },
+        {
+          "n": "Mid Window",
+          "x": 1950,
+          "y": -5568
+        },
+        {
+          "n": "A Tower",
+          "x": 6721,
+          "y": -10473
+        }
+      ]
+    }
+  },
+  "agents": {
+    "gekko": {
+      "name": "Gekko",
+      "role": "Initiator",
+      "icon": "https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/displayicon.png",
+      "abilities": {
+        "wingman": {
+          "name": "Wingman",
+          "key": "Q"
+        },
+        "dizzy": {
+          "name": "Dizzy",
+          "key": "E"
+        },
+        "mosh-pit": {
+          "name": "Mosh Pit",
+          "key": "C"
+        },
+        "thrash": {
+          "name": "Thrash",
+          "key": "X"
+        },
+        "globule": {
+          "name": "Globule",
+          "key": ""
+        }
+      }
+    },
+    "fade": {
+      "name": "Fade",
+      "role": "Initiator",
+      "icon": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/displayicon.png",
+      "abilities": {
+        "seize": {
+          "name": "Seize",
+          "key": "Q"
+        },
+        "haunt": {
+          "name": "Haunt",
+          "key": "E"
+        },
+        "prowler": {
+          "name": "Prowler",
+          "key": "C"
+        },
+        "nightfall": {
+          "name": "Nightfall",
+          "key": "X"
+        },
+        "terror-trails": {
+          "name": "Terror Trails",
+          "key": ""
+        }
+      }
+    },
+    "breach": {
+      "name": "Breach",
+      "role": "Initiator",
+      "icon": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/displayicon.png",
+      "abilities": {
+        "flashpoint": {
+          "name": "Flashpoint",
+          "key": "Q"
+        },
+        "fault-line": {
+          "name": "Fault Line",
+          "key": "E"
+        },
+        "aftershock": {
+          "name": "Aftershock",
+          "key": "C"
+        },
+        "rolling-thunder": {
+          "name": "Rolling Thunder",
+          "key": "X"
+        }
+      }
+    },
+    "deadlock": {
+      "name": "Deadlock",
+      "role": "Sentinel",
+      "icon": "https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/displayicon.png",
+      "abilities": {
+        "sonic-sensor": {
+          "name": "Sonic Sensor",
+          "key": "Q"
+        },
+        "barrier-mesh": {
+          "name": "Barrier Mesh",
+          "key": "C"
+        },
+        "gravnet": {
+          "name": "GravNet",
+          "key": "E"
+        },
+        "annihilation": {
+          "name": "Annihilation",
+          "key": "X"
+        }
+      }
+    },
+    "tejo": {
+      "name": "Tejo",
+      "role": "Initiator",
+      "icon": "https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/displayicon.png",
+      "abilities": {
+        "guided-salvo": {
+          "name": "Guided Salvo",
+          "key": "E"
+        },
+        "special-delivery": {
+          "name": "Special Delivery",
+          "key": "Q"
+        },
+        "armageddon": {
+          "name": "Armageddon",
+          "key": "X"
+        },
+        "stealth-drone": {
+          "name": "Stealth Drone",
+          "key": "C"
+        }
+      }
+    },
+    "raze": {
+      "name": "Raze",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/displayicon.png",
+      "abilities": {
+        "blast-pack": {
+          "name": "Blast Pack",
+          "key": "Q"
+        },
+        "paint-shells": {
+          "name": "Paint Shells",
+          "key": "E"
+        },
+        "boom-bot": {
+          "name": "Boom Bot",
+          "key": "C"
+        },
+        "showstopper": {
+          "name": "Showstopper",
+          "key": "X"
+        }
+      }
+    },
+    "chamber": {
+      "name": "Chamber",
+      "role": "Sentinel",
+      "icon": "https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/displayicon.png",
+      "abilities": {
+        "rendezvous": {
+          "name": "Rendezvous",
+          "key": "E"
+        },
+        "trademark": {
+          "name": "Trademark",
+          "key": "C"
+        },
+        "headhunter": {
+          "name": "Headhunter",
+          "key": "Q"
+        },
+        "tour-de-force": {
+          "name": "Tour De Force",
+          "key": "X"
+        }
+      }
+    },
+    "kay/o": {
+      "name": "KAY/O",
+      "role": "Initiator",
+      "icon": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/displayicon.png",
+      "abilities": {
+        "frag-ment": {
+          "name": "FRAG/ment",
+          "key": "C"
+        },
+        "flash-drive": {
+          "name": "FLASH/drive",
+          "key": "Q"
+        },
+        "zero-point": {
+          "name": "ZERO/point",
+          "key": "E"
+        },
+        "null-cmd": {
+          "name": "NULL/cmd",
+          "key": "X"
+        }
+      }
+    },
+    "skye": {
+      "name": "Skye",
+      "role": "Initiator",
+      "icon": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/displayicon.png",
+      "abilities": {
+        "trailblazer": {
+          "name": "Trailblazer",
+          "key": "Q"
+        },
+        "guiding-light": {
+          "name": "Guiding Light",
+          "key": "E"
+        },
+        "regrowth": {
+          "name": "Regrowth",
+          "key": "C"
+        },
+        "seekers": {
+          "name": "Seekers",
+          "key": "X"
+        }
+      }
+    },
+    "cypher": {
+      "name": "Cypher",
+      "role": "Sentinel",
+      "icon": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/displayicon.png",
+      "abilities": {
+        "cyber-cage": {
+          "name": "Cyber Cage",
+          "key": "Q"
+        },
+        "spycam": {
+          "name": "Spycam",
+          "key": "E"
+        },
+        "trapwire": {
+          "name": "Trapwire",
+          "key": "C"
+        },
+        "neural-theft": {
+          "name": "Neural Theft",
+          "key": "X"
+        }
+      }
+    },
+    "sova": {
+      "name": "Sova",
+      "role": "Initiator",
+      "icon": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/displayicon.png",
+      "abilities": {
+        "shock-bolt": {
+          "name": "Shock Bolt",
+          "key": "Q"
+        },
+        "recon-bolt": {
+          "name": "Recon Bolt",
+          "key": "E"
+        },
+        "owl-drone": {
+          "name": "Owl Drone",
+          "key": "C"
+        },
+        "hunters-fury": {
+          "name": "Hunter's Fury",
+          "key": "X"
+        }
+      }
+    },
+    "miks": {
+      "name": "Miks",
+      "role": "Controller",
+      "icon": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png",
+      "abilities": {
+        "m-pulse": {
+          "name": "M-pulse",
+          "key": "C"
+        },
+        "waveform": {
+          "name": "Waveform",
+          "key": "E"
+        },
+        "harmonize": {
+          "name": "Harmonize",
+          "key": "Q"
+        },
+        "bassquake": {
+          "name": "Bassquake",
+          "key": "X"
+        }
+      }
+    },
+    "killjoy": {
+      "name": "Killjoy",
+      "role": "Sentinel",
+      "icon": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/displayicon.png",
+      "abilities": {
+        "nanoswarm": {
+          "name": "Nanoswarm",
+          "key": "C"
+        },
+        "alarmbot": {
+          "name": "ALARMBOT",
+          "key": "Q"
+        },
+        "turret": {
+          "name": "TURRET",
+          "key": "E"
+        },
+        "lockdown": {
+          "name": "Lockdown",
+          "key": "X"
+        }
+      }
+    },
+    "harbor": {
+      "name": "Harbor",
+      "role": "Controller",
+      "icon": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/displayicon.png",
+      "abilities": {
+        "high-tide": {
+          "name": "High Tide",
+          "key": "Q"
+        },
+        "storm-surge": {
+          "name": "Storm Surge",
+          "key": "C"
+        },
+        "cove": {
+          "name": "Cove",
+          "key": "E"
+        },
+        "reckoning": {
+          "name": "Reckoning",
+          "key": "X"
+        },
+        "cascade": {
+          "name": "Cascade",
+          "key": "E"
+        }
+      }
+    },
+    "vyse": {
+      "name": "Vyse",
+      "role": "Sentinel",
+      "icon": "https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/displayicon.png",
+      "abilities": {
+        "shear": {
+          "name": "Shear",
+          "key": "Q"
+        },
+        "arc-rose": {
+          "name": "Arc Rose",
+          "key": "E"
+        },
+        "razorvine": {
+          "name": "Razorvine",
+          "key": "C"
+        },
+        "steel-garden": {
+          "name": "Steel Garden",
+          "key": "X"
+        }
+      }
+    },
+    "viper": {
+      "name": "Viper",
+      "role": "Controller",
+      "icon": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/displayicon.png",
+      "abilities": {
+        "poison-cloud": {
+          "name": "Poison Cloud",
+          "key": "Q"
+        },
+        "toxic-screen": {
+          "name": "Toxic Screen",
+          "key": "E"
+        },
+        "snake-bite": {
+          "name": "Snake Bite",
+          "key": "C"
+        },
+        "vipers-pit": {
+          "name": "Viper's Pit",
+          "key": "X"
+        },
+        "toxin": {
+          "name": "Toxin",
+          "key": ""
+        }
+      }
+    },
+    "hush": {
+      "name": "Hush",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/displayicon.png",
+      "abilities": {
+        "flashbulb": {
+          "name": "Flashbulb",
+          "key": "Q"
+        },
+        "displacement": {
+          "name": "Displacement",
+          "key": "E"
+        },
+        "flow": {
+          "name": "Flow",
+          "key": "C"
+        },
+        "suspension": {
+          "name": "Suspension",
+          "key": "X"
+        },
+        "telekinesis": {
+          "name": "Telekinesis",
+          "key": ""
+        }
+      }
+    },
+    "phoenix": {
+      "name": "Phoenix",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/displayicon.png",
+      "abilities": {
+        "blaze": {
+          "name": "Blaze",
+          "key": "C"
+        },
+        "hot-hands": {
+          "name": "Hot Hands",
+          "key": "Q"
+        },
+        "curveball": {
+          "name": "Curveball",
+          "key": "E"
+        },
+        "run-it-back": {
+          "name": "Run it Back",
+          "key": "X"
+        },
+        "inner-fire": {
+          "name": "Inner Fire",
+          "key": ""
+        }
+      }
+    },
+    "veto": {
+      "name": "Veto",
+      "role": "Sentinel",
+      "icon": "https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/displayicon.png",
+      "abilities": {
+        "interceptor": {
+          "name": "Interceptor",
+          "key": "E"
+        },
+        "crosscut": {
+          "name": "Crosscut",
+          "key": "C"
+        },
+        "evolution": {
+          "name": "Evolution",
+          "key": "X"
+        },
+        "chokehold": {
+          "name": "Chokehold",
+          "key": "Q"
+        }
+      }
+    },
+    "astra": {
+      "name": "Astra",
+      "role": "Controller",
+      "icon": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/displayicon.png",
+      "abilities": {
+        "nova-pulse": {
+          "name": "Nova Pulse",
+          "key": "Q"
+        },
+        "nebula": {
+          "name": "Nebula",
+          "key": "E"
+        },
+        "gravity-well": {
+          "name": "Gravity Well",
+          "key": "C"
+        },
+        "cosmic-divide": {
+          "name": "Cosmic Divide",
+          "key": "X"
+        },
+        "astral-form": {
+          "name": "Astral Form",
+          "key": ""
+        },
+        "stars": {
+          "name": "Star placement",
+          "key": ""
+        },
+        "nebula-dissipate": {
+          "name": "Nebula / Dissipate",
+          "key": "E"
+        }
+      }
+    },
+    "brimstone": {
+      "name": "Brimstone",
+      "role": "Controller",
+      "icon": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/displayicon.png",
+      "abilities": {
+        "stim-beacon": {
+          "name": "Stim Beacon",
+          "key": "C"
+        },
+        "incendiary": {
+          "name": "Incendiary",
+          "key": "Q"
+        },
+        "sky-smoke": {
+          "name": "Sky Smoke",
+          "key": "E"
+        },
+        "orbital-strike": {
+          "name": "Orbital Strike",
+          "key": "X"
+        }
+      }
+    },
+    "iso": {
+      "name": "Iso",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/displayicon.png",
+      "abilities": {
+        "undercut": {
+          "name": "Undercut",
+          "key": "Q"
+        },
+        "kill-contract": {
+          "name": "Kill Contract",
+          "key": "X"
+        },
+        "double-tap": {
+          "name": "Double Tap",
+          "key": "E"
+        },
+        "contingency": {
+          "name": "Contingency",
+          "key": "C"
+        },
+        "focus": {
+          "name": "Focus",
+          "key": ""
+        }
+      }
+    },
+    "clove": {
+      "name": "Clove",
+      "role": "Controller",
+      "icon": "https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/displayicon.png",
+      "abilities": {
+        "pick-me-up": {
+          "name": "Pick-me-up",
+          "key": "C"
+        },
+        "ruse": {
+          "name": "Ruse",
+          "key": "E"
+        },
+        "not-dead-yet": {
+          "name": "Not Dead Yet",
+          "key": "X"
+        },
+        "meddle": {
+          "name": "Meddle",
+          "key": "Q"
+        }
+      }
+    },
+    "neon": {
+      "name": "Neon",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/displayicon.png",
+      "abilities": {
+        "high-gear": {
+          "name": "High Gear",
+          "key": "E"
+        },
+        "relay-bolt": {
+          "name": "Relay Bolt",
+          "key": "Q"
+        },
+        "fast-lane": {
+          "name": "Fast Lane",
+          "key": "C"
+        },
+        "overdrive": {
+          "name": "Overdrive",
+          "key": "X"
+        },
+        "battery": {
+          "name": "Battery",
+          "key": ""
+        }
+      }
+    },
+    "yoru": {
+      "name": "Yoru",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/displayicon.png",
+      "abilities": {
+        "fakeout": {
+          "name": "FAKEOUT",
+          "key": "C"
+        },
+        "blindside": {
+          "name": "BLINDSIDE",
+          "key": "Q"
+        },
+        "gatecrash": {
+          "name": "GATECRASH",
+          "key": "E"
+        },
+        "dimensional-drift": {
+          "name": "DIMENSIONAL DRIFT",
+          "key": "X"
+        }
+      }
+    },
+    "waylay": {
+      "name": "Waylay",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/displayicon.png",
+      "abilities": {
+        "refract": {
+          "name": "Refract",
+          "key": "E"
+        },
+        "saturate": {
+          "name": "Saturate",
+          "key": "C"
+        },
+        "lightspeed": {
+          "name": "Lightspeed",
+          "key": "Q"
+        },
+        "convergent-paths": {
+          "name": "Convergent Paths",
+          "key": "X"
+        },
+        "light-speed": {
+          "name": "Lightspeed",
+          "key": "Q"
+        }
+      }
+    },
+    "sage": {
+      "name": "Sage",
+      "role": "Sentinel",
+      "icon": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/displayicon.png",
+      "abilities": {
+        "slow-orb": {
+          "name": "Slow Orb",
+          "key": "Q"
+        },
+        "healing-orb": {
+          "name": "Healing Orb",
+          "key": "E"
+        },
+        "barrier-orb": {
+          "name": "Barrier Orb",
+          "key": "C"
+        },
+        "resurrection": {
+          "name": "Resurrection",
+          "key": "X"
+        }
+      }
+    },
+    "reyna": {
+      "name": "Reyna",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/displayicon.png",
+      "abilities": {
+        "devour": {
+          "name": "Devour",
+          "key": "Q"
+        },
+        "dismiss": {
+          "name": "Dismiss",
+          "key": "E"
+        },
+        "leer": {
+          "name": "Leer",
+          "key": "C"
+        },
+        "empress": {
+          "name": "Empress",
+          "key": "X"
+        },
+        "vitality": {
+          "name": "Vitality",
+          "key": ""
+        }
+      }
+    },
+    "omen": {
+      "name": "Omen",
+      "role": "Controller",
+      "icon": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/displayicon.png",
+      "abilities": {
+        "paranoia": {
+          "name": "Paranoia",
+          "key": "Q"
+        },
+        "dark-cover": {
+          "name": "Dark Cover",
+          "key": "E"
+        },
+        "shrouded-step": {
+          "name": "Shrouded Step",
+          "key": "C"
+        },
+        "from-the-shadows": {
+          "name": "From the Shadows",
+          "key": "X"
+        }
+      }
+    },
+    "jett": {
+      "name": "Jett",
+      "role": "Duelist",
+      "icon": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/displayicon.png",
+      "abilities": {
+        "updraft": {
+          "name": "Updraft",
+          "key": "Q"
+        },
+        "tailwind": {
+          "name": "Tailwind",
+          "key": "E"
+        },
+        "cloudburst": {
+          "name": "Cloudburst",
+          "key": "C"
+        },
+        "blade-storm": {
+          "name": "Blade Storm",
+          "key": "X"
+        },
+        "drift": {
+          "name": "Drift",
+          "key": ""
+        }
+      }
+    }
+  },
+  "weapons": {
+    "odin": {
+      "name": "Odin",
+      "cls": "Heavy",
+      "cost": 3200
+    },
+    "ares": {
+      "name": "Ares",
+      "cls": "Heavy",
+      "cost": 1600
+    },
+    "vandal": {
+      "name": "Vandal",
+      "cls": "Rifle",
+      "cost": 2900
+    },
+    "warden": {
+      "name": "Warden",
+      "cls": "Rifle",
+      "cost": 2900
+    },
+    "bulldog": {
+      "name": "Bulldog",
+      "cls": "Rifle",
+      "cost": 2050
+    },
+    "phantom": {
+      "name": "Phantom",
+      "cls": "Rifle",
+      "cost": 2900
+    },
+    "judge": {
+      "name": "Judge",
+      "cls": "Shotgun",
+      "cost": 1850
+    },
+    "bucky": {
+      "name": "Bucky",
+      "cls": "Shotgun",
+      "cost": 850
+    },
+    "frenzy": {
+      "name": "Frenzy",
+      "cls": "Sidearm",
+      "cost": 450
+    },
+    "classic": {
+      "name": "Classic",
+      "cls": "Sidearm",
+      "cost": 0
+    },
+    "bandit": {
+      "name": "Bandit",
+      "cls": "Sidearm",
+      "cost": 600
+    },
+    "ghost": {
+      "name": "Ghost",
+      "cls": "Sidearm",
+      "cost": 500
+    },
+    "sheriff": {
+      "name": "Sheriff",
+      "cls": "Sidearm",
+      "cost": 800
+    },
+    "shorty": {
+      "name": "Shorty",
+      "cls": "Sidearm",
+      "cost": 300
+    },
+    "operator": {
+      "name": "Operator",
+      "cls": "Sniper",
+      "cost": 4700
+    },
+    "guardian": {
+      "name": "Guardian",
+      "cls": "Rifle",
+      "cost": 2250
+    },
+    "outlaw": {
+      "name": "Outlaw",
+      "cls": "Sniper",
+      "cost": 2400
+    },
+    "marshal": {
+      "name": "Marshal",
+      "cls": "Sniper",
+      "cost": 950
+    },
+    "spectre": {
+      "name": "Spectre",
+      "cls": "SMG",
+      "cost": 1600
+    },
+    "stinger": {
+      "name": "Stinger",
+      "cls": "SMG",
+      "cost": 1100
+    },
+    "melee": {
+      "name": "Melee",
+      "cls": "Melee",
+      "cost": 0
+    }
+  }
+}
